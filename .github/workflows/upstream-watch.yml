@@ -1,0 +1,75 @@
+name: Upstream watch
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: upstream-watch
+  cancel-in-progress: false
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compare and report upstream changes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          git remote add upstream https://github.com/mattpocock/skills.git
+          git fetch origin main
+          git fetch upstream main
+
+          if git ls-remote --exit-code --heads origin upstream-sync >/dev/null 2>&1; then
+            git fetch origin upstream-sync:refs/remotes/origin/upstream-sync
+            old_sha=$(git rev-parse refs/remotes/origin/upstream-sync)
+          else
+            old_sha=$(git merge-base origin/main upstream/main)
+            git push origin "$old_sha:refs/heads/upstream-sync"
+          fi
+
+          new_sha=$(git rev-parse upstream/main)
+          if [ "$old_sha" = "$new_sha" ]; then
+            echo "Upstream is unchanged at $new_sha"
+            exit 0
+          fi
+
+          commits=$(git log --oneline "$old_sha..$new_sha")
+          changed_files=$(git diff --stat "$old_sha..$new_sha" -- skills/)
+          compare_url="https://github.com/mattpocock/skills/compare/$old_sha...$new_sha"
+
+          issue_body=$(cat <<EOF
+          Upstream `main` has new commits.
+
+          **Commits**
+          ```text
+          $commits
+          ```
+
+          **Changed files under `skills/`**
+          ```text
+          ${changed_files:-No changes under skills/.}
+          ```
+
+          [Compare upstream changes]($compare_url)
+          EOF
+          )
+
+          gh issue create \
+            --repo RogerNavelsaker/skills \
+            --title "Upstream skills update: ${old_sha:0:7}..${new_sha:0:7}" \
+            --body "$issue_body"
+
+          git push origin "$new_sha:refs/heads/upstream-sync"

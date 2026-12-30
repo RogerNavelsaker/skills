@@ -6,4 +6,4 @@
 
 ## Model-invoked
 
-- [writing-for-agents](./writing-for-agents/SKILL.md): Write predictable agent-facing documents.
+- [writing-for-agents](./writing-for-agents/SKILL.md): Write clear, predictable documents for agents.

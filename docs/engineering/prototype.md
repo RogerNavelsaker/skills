@@ -1,3 +1,5 @@
+> Archived: this skill is no longer included in the Agent Flywheel skill set.
+
 ## What it does
 
 `prototype` writes **throwaway code that answers a question**: does this state model feel right, or what should this screen look like. The question comes first and decides what you build. A prototype that answers the wrong question is wasted, however good it looks.

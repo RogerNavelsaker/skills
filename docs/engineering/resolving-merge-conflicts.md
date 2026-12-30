@@ -1,3 +1,5 @@
+> Archived: this skill is no longer included in the Agent Flywheel skill set.
+
 > **Archived.** This skill was removed from the plugin in v1.3.0 and is no longer maintained. Nothing replaces it: the agent works through a merge or rebase conflict without a dedicated skill. The page stays up for reference.
 
 ## What it does

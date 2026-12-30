@@ -1,3 +1,5 @@
+> Archived: this skill is no longer included in the Agent Flywheel skill set.
+
 ## What it does
 
 `setup-matt-pocock-skills` answers three questions about one repo: where issues live, what the triage labels are called, and where the domain docs sit. It records the answers as markdown files under `docs/agents/`.

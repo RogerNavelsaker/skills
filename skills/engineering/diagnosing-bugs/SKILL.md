@@ -21,6 +21,8 @@ If the redacted output is not enough to diagnose the bug, say so and ask the use
 
 Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give up.**
 
+Search prior fixes and notes with `mulch search` and `truffle` before building a loop. Use `linehash` for hash-anchored edits when working in a shell without native hash anchors. Record reusable failure knowledge with `mulch record` and its result with `mulch outcome`.
+
 ### Ways to construct one, in roughly this order
 
 1. **Failing test** at whatever seam reaches the bug: unit, integration, e2e.

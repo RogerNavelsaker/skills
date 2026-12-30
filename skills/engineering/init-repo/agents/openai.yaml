@@ -1,0 +1,5 @@
+interface:
+  display_name: "Initialize Repository"
+  short_description: "Bootstrap a repo with Agent Flywheel tools"
+policy:
+  allow_implicit_invocation: false

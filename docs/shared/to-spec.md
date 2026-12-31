@@ -18,6 +18,12 @@ No interview. It synthesizes what is known, checks proposed test seams with the 
 - The draft is linked to its owning seed, and material critique findings have a contract target and closure check.
 - The next action or artifact is clear to the person using the skill.
 
+## Common questions
+
+**Are design reviews another required phase?**
+
+No. The [Flywheel workflow recipes](https://github.com/RogerNavelsaker/skills/blob/main/docs/shared/flywheel-workflows.md) describe optional synthesis, external-design, agent-ergonomics, and UX lenses inside the existing critique when relevant.
+
 ## Where it fits
 
 A planning step after [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/grill-with-docs/SKILL.md) and before [to-tickets](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-tickets/SKILL.md). In multi-agent mode it commissions independent research and draft competition within a bounded review budget. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.

@@ -24,4 +24,7 @@ Yes. The coordinator seed and Espalier plan record artifact pins, current phase,
 
 ## Where it fits
 
+See the [Flywheel workflow recipes](https://github.com/RogerNavelsaker/skills/blob/main/docs/shared/flywheel-workflows.md) for conditional recipes, Canopy-optional fallback, and checkpoint/resume details.
+
+
 The router delegates planning to [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md) and [to-tickets](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-tickets/SKILL.md), implementation to [execute-seeds](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/execute-seeds/SKILL.md), and final review to [review-and-harden](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/review-and-harden/SKILL.md).

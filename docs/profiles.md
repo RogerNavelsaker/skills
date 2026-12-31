@@ -9,4 +9,4 @@ The repository distributes skills through four profiles. Install shared skills g
 
 Each profile directory has an index of its skills. Existing shared skill references live under `docs/shared/`; coordinator workflow skills have orientation pages under `docs/coordinator/`, and other coordinator and worker profile skills are documented in their skill files. Prompt skills are user-invoked and indexed in `skills/prompts/README.md`.
 
-The shared profile contains 33 skills, including `sync-llm-config`, which synchronizes repository `rules/` and `prompts/` into a user's `~/.llm` configuration. The prompts profile contains two cross-agent slash prompts.
+The shared profile contains 36 skills, including `sync-llm-config`, which synchronizes repository `rules/` and `prompts/` into a user's `~/.llm` configuration. The prompts profile contains two cross-agent slash prompts.

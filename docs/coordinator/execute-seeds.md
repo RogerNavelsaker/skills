@@ -10,7 +10,7 @@ Invoke `/execute-seeds` directly or allow agent routing after the spec, plan, an
 
 **When can work start?**
 
-Only when its blockers are done, required suite binaries are validated in the worker environment, and ownership and worktree placement are clear.
+Only when its blockers are done, required suite binaries are validated in the worker environment, and ownership and worktree placement are clear. Parallel work also needs evidence about actual file/interface ownership; a Canopy concurrency brief may help review overlap but never edits dependencies or approves dispatch.
 
 ## It's working if
 

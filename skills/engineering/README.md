@@ -4,6 +4,7 @@
 
 - [grill-with-docs](./grill-with-docs/SKILL.md): Interview to sharpen a plan while recording domain language and decisions.
 - [init-repo](./init-repo/SKILL.md): Bootstrap a repository with the Agent Flywheel stack.
+- [idea-wizard](./idea-wizard/SKILL.md): Find and rank grounded improvement ideas.
 - [improve-codebase-architecture](./improve-codebase-architecture/SKILL.md): Find and evaluate opportunities to deepen modules.
 - [retro](./retro/SKILL.md): Review a coding session and propose environment improvements.
 - [to-spec](./to-spec/SKILL.md): Synthesize the current conversation into an espalier spec.

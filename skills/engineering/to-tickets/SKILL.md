@@ -55,9 +55,20 @@ Ask the user:
 
 Iterate until the user approves the breakdown.
 
-### 5. Publish the plan and seeds
+### 5. Multi-round seed polish
 
-Create the plan with `espalier plan create <id> --title "..." --seed <seed-id> --spec <spec-id> --step <step>`, repeating `--step` for each ordered slice. Create one seed per approved ticket with `seeds create`, then wire each dependency with `seeds dep add <id> <blocker-id>`. Use `seeds update --claim --as <agent>` when claiming work, and `seeds label add <id> <label>` for requested triage labels. Check `espalier ready` and `espalier verify` before handing off.
+Before entering Code Space or handing off implementation, use a **check N times, implement once** loop. Review the complete proposed plan, seeds, and dependency graph across multiple rounds; revise the proposal between rounds and repeat until no material issues remain. Confirm that:
+
+- Every slice is a vertical, independently verifiable path and fits one fresh context window.
+- No slices duplicate or substantially overlap each other or existing seeds/plans.
+- Every genuine blocking edge is present, and no edge exists without a real gate.
+- The graph is acyclic and its ordering matches the work's priority.
+
+When seed IDs and edges exist, run `seeds insights --format json`, `seeds priority --format json`, and `seeds find-cycles --format json`. Use the outputs to correct missing/overlapping work, blockers, cycles, and priority ordering; rerun the checks after corrections. Only proceed when `seeds find-cycles` confirms no cycle and the insights/priority views agree with the intended frontier.
+
+### 6. Publish the plan and seeds
+
+Create the plan with `espalier plan create <id> --title "..." --seed <seed-id> --spec <spec-id> --step <step>`, repeating `--step` for each ordered slice. Create one seed per approved ticket with `seeds create`, then wire each dependency with `seeds dep add <id> <blocker-id>`. Use `seeds update --claim --as <agent>` when claiming work, and `seeds label add <id> <label>` for requested triage labels. Check `espalier ready` and `espalier verify` before handing off. The multi-round seed polish in step 5 must pass before implementation starts.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 

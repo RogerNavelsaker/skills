@@ -19,4 +19,9 @@ Advance an approved, reviewed Seeds graph from ready work to verified changes. A
 
 After a worker completes, independently confirm its reported checks and acceptance evidence. Update the seed only when the evidence satisfies acceptance. Recompute the frontier, dispatch newly unblocked work within the approved concurrency and budget, then release the completed worker. Keep all active ownership and worktree states visible. Stop dispatch when no work is ready, required binaries are absent, or the approved budget is exhausted; record the blocker and exact next action in the coordinator artifacts.
 
-Finish when all implementation seeds are verified or an explicit blocker is recorded. Run the plan's integration checks, update Espalier verification, and leave the graph and worktrees in a state Review & Harden can inspect. Respect workspace branch and merge rules; this skill does not approve merge or release.
+## Exit result
+
+- **Completed phase:** every implementation seed is verified against its acceptance criteria, the plan's integration checks pass, and Espalier verification is updated. Record the pinned candidate and hand off to `/review-and-harden`.
+- **Blocked handoff:** a required binary, ready seed, worker result, budget, or integration gate prevents completion. Record the blocker, owner, evidence/pass condition, remaining work, and next action in coordinator artifacts; release completed workers and preserve active ownership visibility. Keep the current phase as Code Space and report that the phase is blocked, not complete. Resume `/execute-seeds` after the blocker is cleared.
+
+Respect workspace branch and merge rules; this skill does not approve merge or release.

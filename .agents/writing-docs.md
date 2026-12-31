@@ -1,6 +1,6 @@
 # Writing skill docs pages
 
-Each skill in `skills/engineering/` and `skills/productivity/` has a page at the matching path under `docs/`. Keep exactly one docs page per shipped skill. Do not retain pages for removed skills.
+Each documented skill has a page at `docs/<profile>/<skill>.md`, where `<profile>` is `shared`, `coordinator`, or `worker`. Keep each page aligned with its skill and profile. Add a page when a skill is promoted with dedicated documentation; profile indexes cover skills without separate docs pages.
 
 Pages use no H1. Use these sections in order:
 

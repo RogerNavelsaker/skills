@@ -1,47 +1,23 @@
 # Agent Flywheel Skills
 
-A focused library of 20 engineering and productivity skills for the Agent Flywheel toolchain. The skills use the canonical CLIs directly: `seeds`, `espalier`, `mulch`, `scion`, `humus`, `truffle`, `mycelium`, `gh-ops`, `wt-ops`, `orca-ops`, `linehash`, `canopy`, and `den`.
+A library of role-based skills for the Agent Flywheel toolchain. Shared skills cover common workflows; coordinator skills support planning and delegation; worker skills support focused implementation and verification. The skills use the canonical CLIs directly: `seeds`, `espalier`, `mulch`, `scion`, `humus`, `truffle`, `mycelium`, `gh-ops`, `wt-ops`, `orca-ops`, `linehash`, `canopy`, and `den`.
 
-## Install
+## Focused installs
+
+Install one profile globally with the skills CLI:
 
 ```sh
-bunx skills@latest add RogerNavelsaker/skills
+bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/shared -g -s '*' -y
+bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/coordinator -g -s '*' -y
+bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -g -s '*' -y
 ```
 
-## Engineering
+Install only the profile that fits the agent's role. The profile indexes list each included skill.
 
-### User-invoked
+## Profiles
 
-- [grill-with-docs](skills/engineering/grill-with-docs/SKILL.md)
-- [init-repo](skills/engineering/init-repo/SKILL.md)
-- [idea-wizard](skills/engineering/idea-wizard/SKILL.md)
-- [improve-codebase-architecture](skills/engineering/improve-codebase-architecture/SKILL.md)
-- [retro](skills/engineering/retro/SKILL.md)
-- [to-spec](skills/engineering/to-spec/SKILL.md)
-- [to-tickets](skills/engineering/to-tickets/SKILL.md)
-- [triage](skills/engineering/triage/SKILL.md)
-- [wayfinder](skills/engineering/wayfinder/SKILL.md)
-- [wizard](skills/engineering/wizard/SKILL.md)
+- [Shared profile](skills/shared/README.md)
+- [Coordinator profile](skills/coordinator/README.md)
+- [Worker profile](skills/worker/README.md)
 
-### Model-invoked
-
-- [codebase-design](skills/engineering/codebase-design/SKILL.md)
-- [code-review](skills/engineering/code-review/SKILL.md)
-- [diagnosing-bugs](skills/engineering/diagnosing-bugs/SKILL.md)
-- [domain-modeling](skills/engineering/domain-modeling/SKILL.md)
-- [pr](skills/engineering/pr/SKILL.md)
-- [research](skills/engineering/research/SKILL.md)
-- [tdd](skills/engineering/tdd/SKILL.md)
-
-## Productivity
-
-### User-invoked
-
-- [grill-me](skills/productivity/grill-me/SKILL.md)
-
-### Model-invoked
-
-- [grilling](skills/productivity/grilling/SKILL.md)
-- [writing-for-agents](skills/productivity/writing-for-agents/SKILL.md)
-
-See the [agent guidance](AGENTS.md) for repository conventions and the `docs/agents/` references for CLI and domain details.
+See [agent guidance](AGENTS.md) and [docs/agents](docs/agents/) for repository conventions and CLI references.

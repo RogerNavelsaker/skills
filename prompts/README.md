@@ -1,6 +1,6 @@
 # Global prompts
 
-This directory contains this index only. The Flywheel guide catalog lives in the Git-tracked [Canopy store](../.canopy/prompts.jsonl); it contains concise local adaptations linked to all 58 source anchors, not copied guide text. See the [catalog review](../docs/shared/flywheel-catalog-review.md) for coverage and prioritized gaps.
+This directory contains this index only. Cross-agent slash prompts are packaged as user-invoked skills in the [prompts profile](../skills/prompts/README.md). The shared [sync-llm-config guidance](../docs/shared/sync-llm-config.md) explains how root `prompts/` and `rules/` are synchronized. The Flywheel guide catalog lives in the Git-tracked [Canopy store](../.canopy/prompts.jsonl); it contains concise local adaptations linked to all 58 source anchors, not copied guide text. See the [catalog review](../docs/shared/flywheel-catalog-review.md) for the full coverage map and prioritized gaps.
 
 ## Use the catalog
 
@@ -10,9 +10,9 @@ Run commands from this repository root with installed Canopy:
 canopy list --format json
 canopy list --tag plan --format json
 canopy render plan-audit
-canopy emit plan-audit --output /tmp/plan-audit-brief.md
+canopy emit plan-audit --output /workspace/tmp/plan-audit-brief.md
 ```
 
-`render` displays the composed prompt; `emit` writes the complete brief for handoff. An Orca coordinator can attach or paste the emitted brief to a worker task, including its scope, inputs, and evidence. The prompt itself grants no authority: workers still need explicit authorization for scoped edits, dispatch, publication, merge, release, or external actions.
+`render` displays the composed prompt; `emit` writes the complete brief. An Orca coordinator can attach or paste the emitted `/workspace/tmp/plan-audit-brief.md` in a worker task, along with scope, inputs, and evidence. Rendering or emitting grants no authority. Analyze first and apply only scoped edits the caller authorized; retain explicit approvals for publishing plans or Seeds, dispatching workers, merging, releasing, sending external messages, and changing remote accounts or configuration.
 
-For repeatable comparisons, record the catalog name and version, render once, then pin that version with `canopy pin <name> <version>` when the text is ready to freeze. Render again and compare the pinned output with `canopy diff` or a saved emitted artifact; avoid changing the pin during the comparison. Canopy’s tracked prompt records are the source of truth; generated indexes, databases, and caches are disposable. Use `canopy diff <name> <from> <to>` to compare versions.
+For repeatable version comparisons, record the catalog name and version, use `canopy pin <name> <version>` to pin the selected version, and compare versions with the CLI-verified `canopy diff <name> <from> <to>`. `canopy render` and `canopy emit` do not accept a version argument; preserve exact rendered text by saving the emitted artifact and comparing that file. Canopy’s tracked prompt records are the source of truth; generated indexes, databases, and caches are disposable.

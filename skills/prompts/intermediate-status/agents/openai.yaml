@@ -1,0 +1,5 @@
+interface:
+  display_name: "Intermediate Status"
+  short_description: "Report status and continue"
+policy:
+  allow_implicit_invocation: false

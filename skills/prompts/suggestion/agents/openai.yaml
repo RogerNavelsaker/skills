@@ -1,0 +1,5 @@
+interface:
+  display_name: "Suggestion"
+  short_description: "Give reasoned suggestions and alternatives"
+policy:
+  allow_implicit_invocation: false

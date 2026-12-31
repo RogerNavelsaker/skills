@@ -1,27 +1,89 @@
 # Agent Flywheel Skills
 
-A library of role-based skills for the Agent Flywheel toolchain. Shared skills cover common workflows; coordinator skills support planning and delegation; worker skills support focused implementation and verification. The skills use the canonical CLIs directly: `seeds`, `espalier`, `mulch`, `scion`, `humus`, `truffle`, `mycelium`, `gh-ops`, `wt-ops`, `orca-ops`, `linehash`, `canopy`, and `den`.
+A library of role-based skills for the Agent Flywheel toolchain. The skills use the canonical CLIs directly: `seeds`, `espalier`, `mulch`, `scion`, `humus`, `truffle`, `mycelium`, `gh-ops`, `wt-ops`, `orca-ops`, `linehash`, `canopy`, and `den`.
 
-## Focused installs
+## Repository layout
 
-Install one profile globally with the skills CLI:
+- `skills/shared/`: workflows useful across agent roles
+- `skills/coordinator/`: planning and delegation workflows
+- `skills/worker/`: focused implementation and verification workflows
+- `skills/prompts/`: user-invoked cross-agent slash prompts
+- `rules/`: global agent guidance synced to `~/.llm/rules/`
+- `prompts/`: global prompt source directory; slash prompts live in `skills/prompts/`
+
+## Install profiles
+
+Install the shared profile globally:
 
 ```sh
 bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/shared -g -s '*' -y
-bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/coordinator -g -s '*' -y
-bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -g -s '*' -y
 ```
 
-Install only the profile that fits the agent's role. The profile indexes list each included skill.
+Install prompt skills globally or in a project:
 
-## Profiles
+```sh
+bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/prompts -g -s '*' -y
+bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/prompts -p -s '*' -y
+```
 
-- [Shared profile](skills/shared/README.md)
-- [Coordinator profile](skills/coordinator/README.md)
-- [Worker profile](skills/worker/README.md)
+Install coordinator skills in your home/coordinator repository:
 
-See [agent guidance](AGENTS.md) and [docs/agents](docs/agents/) for repository conventions and CLI references.
+```sh
+bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/coordinator -p -s '*' -y
+```
+
+Install worker skills in implementation repositories:
+
+```sh
+bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -p -s '*' -y
+```
+
+Profile indexes list every included skill: [shared](skills/shared/README.md), [coordinator](skills/coordinator/README.md), [worker](skills/worker/README.md), and [prompts](skills/prompts/README.md). See the [profile guide](docs/profiles.md) for additional details.
+
+## Skill domains
+
+### Planning & Specs
+
+`idea-wizard`, `grilling`, `grill-me`, `grill-with-docs`, `to-spec`, `to-tickets`
+
+### Triage & Wayfinding
+
+`triage`, `wayfinder`, `incident-response`, `init-repo`
+
+### Domain & Memory
+
+`domain-modeling`, `memory-routing`, `research`
+
+### Implementation & Verification
+
+`codebase-design`, `improve-codebase-architecture`, `diagnosing-bugs`, `tdd`, `dependency-hygiene`, `performance-profiling`, `piping-structured-data`, `exploring`, `code-review`, `peer-review`, `editing-deterministically`, `verification-before-completion`
+
+### Shipping & Retro
+
+`pr`, `git-workflow`, `retro`
+
+### Meta & Authoring
+
+`writing-docs`, `writing-for-agents`, `writing-skills`, `managing-environments`, `nushell`, `sync-llm-config`, `wizard`
+
+### Coordinator
+
+`multi-agent`, `multiplexing-tasks`, `repo-ops`
+
+### Worker
+
+`editing-deterministically`, `git-workflow`, `verification-before-completion`
+
+### Prompts
+
+`intermediate-status`, `suggestion`
 
 ## Global configuration
 
-The root [`rules/`](rules/) directory holds shared agent guidance, and [`prompts/`](prompts/) is the source directory for reusable global prompts. The user-invoked [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) streams these files into `~/.llm` and updates its managed `AGENTS.md` block.
+The shared [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) synchronizes root `rules/` and `prompts/` into `~/.llm`. Run `/sync-llm-config` or invoke its script directly:
+
+```sh
+nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --link-agents
+```
+
+See [agent guidance](AGENTS.md) and [docs/agents](docs/agents/) for repository conventions and CLI references.

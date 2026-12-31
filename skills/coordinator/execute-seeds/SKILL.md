@@ -1,7 +1,6 @@
 ---
 name: execute-seeds
-description: "Dispatch ready Seeds through isolated Orca worktrees and verify completed changes."
-disable-model-invocation: true
+description: "Use to dispatch an approved, reviewed Seeds graph when readiness, worker count, seed scope, repository/worktree placement, and runtime budget are verified; do not trigger for unapproved graphs or general implementation discussion."
 ---
 
 # Execute Seeds

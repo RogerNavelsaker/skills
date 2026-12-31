@@ -2,7 +2,7 @@
 
 Profile skills for shared agents. Install with:
 
-User-invoked entries use `/skill-name`; skills with model invocation enabled are available for automatic routing by agents.
+Skills can be invoked directly with `/skill-name`; agent-invokable skills can also route when their task-specific trigger matches. Invocation never bypasses approval gates in the skill.
 
 ```sh
 bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/shared -g -s '*' -y

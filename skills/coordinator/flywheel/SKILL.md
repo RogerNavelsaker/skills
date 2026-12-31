@@ -1,6 +1,6 @@
 ---
 name: flywheel
-description: "Coordinate an engineering objective through discovery, planning, implementation, review, and rollout."
+description: "Coordinate an approved engineering objective through Flywheel phases, or resume a Flywheel record on request; do not trigger for general chat, raw drafts, or an unapproved work graph."
 disable-model-invocation: true
 ---
 
@@ -10,15 +10,15 @@ Run the engineering workflow across one or more repositories and preserve enough
 
 ## Record and route
 
-Create an agent-home coordinator seed and Espalier plan as the durable index. Record the objective, repositories, artifact IDs and pinned revisions, current phase, exit criteria, worker/runtime budget, approvals, placement, decisions, open findings, and next action. Update these artifacts at every phase boundary so a fresh coordinator can resume without reconstructing chat context.
+Create an agent-home coordinator seed and Espalier plan as the durable index. Record the objective, repositories, artifact IDs and pinned revisions, current phase, exit criteria, worker/runtime budget, approvals, placement, decisions, open findings, and next action. Update these artifacts at every phase boundary so a fresh coordinator can resume without reconstructing chat context. Keep the ordinary single-repository path in the target repository; use agent-home coordination only when multi-repository ownership or durable coordination requires it.
 
-Use each independently invocable phase skill as its authoritative procedure and pass it the existing spec/plan/seed IDs, pinned repository revisions, worker/model preferences, budget, approvals, and placement. Do not copy its runbook into the coordinator. When the next procedure is user-invoked or a decision is needed, show its exact slash command or the decision question; continue automatically only into model-invoked procedures and only within recorded constraints.
+Invoke each phase through its existing skill as the authoritative procedure. Pass the approved objective, constraints, linked artifact IDs and pinned revisions, worker/model preferences, budget, approvals, and placement from the coordinator record. Do not copy its runbook into the coordinator. Check the invoked skill's exit criteria before advancing and update coordinator artifacts with evidence and the next phase. Honor a user-requested pause between any phases. Stop at an explicitly blocked phase or missing approval, record the blocker and exact resume evidence, and show the next slash command with artifact context when the harness requires explicit invocation. A skill's agent invocation permission never supplies user approval.
 
-1. **Discovery:** use model-invoked `idea-wizard` for evidence-based improvements to existing software when the objective is open. For decision mapping, present `/wayfinder`; for human-only manual procedures, present `/wizard`. Add `research`, `truffle`, `mycelium`, and `mulch` where they add evidence or context. Use `canopy` for stable reviewer or worker context when useful.
-2. **Plan Space:** use `/to-spec` for the reviewed spec. In multi-agent mode commission independent research and competing drafts, keep a draft before critique, and expose traceable checks. Preserve the soft three-to-five-round checkpoint, bounded probes, and user visibility gate.
-3. **Seeds Space:** use `/to-tickets` after the spec is user-visible and the breakdown is approved. Keep agent-home coordination/rollout separate from linked per-repo implementation specs and seed graphs. Require independent multi-round review at both levels.
-4. **Code Space:** use `/execute-seeds` only after graph review and readiness checks.
-5. **Review & Harden:** use `/review-and-harden` on a pinned candidate across all participating repositories.
+1. **Discovery:** invoke `idea-wizard` for evidence-based improvements to existing software when the objective is open. Preserve its ranked-shortlist approval before it creates or modifies work items. For decision mapping, present `/wayfinder`; for human-only manual procedures, present `/wizard`. Add `research`, `truffle`, `mycelium`, and `mulch` where they add evidence or context. Use `canopy` for stable reviewer or worker context when useful.
+2. **Plan Space:** invoke `/to-spec` to draft and critique the spec. Preserve its reviewed, user-visible spec gate and applicable critique/test-seam checks. In multi-agent mode commission independent research and competing drafts, keep a draft before critique, and expose traceable checks. Preserve the soft three-to-five-round checkpoint and bounded probes.
+3. **Seeds Space:** invoke `/to-tickets` after the spec is user-visible. Require explicit breakdown approval before publishing the plan, seeds, or dependency edges. Keep agent-home coordination/rollout separate from linked per-repo implementation specs and seed graphs. Require independent multi-round review at both levels.
+4. **Code Space:** invoke `/execute-seeds` only after graph review and verified seed readiness; require approved worker count, seed scope, repository/worktree placement, and runtime budget before dispatch.
+5. **Review & Harden:** invoke `/review-and-harden` on a pinned candidate across all participating repositories. Offer `/retro` when appropriate; preserve explicit approvals for merges, releases, and irreversible actions.
 
 ## Gates
 

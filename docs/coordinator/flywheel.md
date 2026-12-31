@@ -1,10 +1,10 @@
 ## What it does
 
-`flywheel` records a durable coordinator index and routes an objective through discovery, planning, implementation, and release review. Its state lets a fresh coordinator resume from explicit artifacts, phase, exit criteria, and next action.
+`flywheel` is user-invoked and records a durable coordinator index while routing an objective through discovery, planning, implementation, and release review. It invokes each phase's existing skill with linked, pinned artifacts and uses that skill's exit criteria to advance. Its state lets a fresh coordinator resume from explicit artifacts, phase, exit criteria, and next action.
 
 ## When to reach for it
 
-Invoke `/flywheel` when an engineering objective needs coordinated work across workflow phases or repositories. Supply repositories, known artifacts, worker/model preferences, budget, approvals, and preferred placement.
+Invoke `/flywheel` when an engineering objective needs coordination across workflow phases or repositories. Supply repositories, known artifacts, worker/model preferences, budget, approvals, and preferred placement. It honors requested phase pauses and stops when a phase is blocked or approval is missing.
 
 ## Common questions
 

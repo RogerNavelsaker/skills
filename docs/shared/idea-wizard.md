@@ -4,7 +4,7 @@ Idea Wizard explores an existing repository and develops a ranked improvement sh
 
 ## When to reach for it
 
-Idea Wizard is model-invoked for broad repository improvement discovery. Use it when the user wants opportunities ranked across a codebase; use [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md) when a particular direction is already chosen.
+Invoke Idea Wizard directly or allow agent routing when the user asks for broad repository improvement discovery. Use [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md) when a particular direction is already chosen. Its ranked-shortlist approval remains required before creating or changing work items.
 
 ## Common questions
 

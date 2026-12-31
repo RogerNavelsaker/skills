@@ -1,7 +1,6 @@
 ---
 name: review-and-harden
-description: "Independently review pinned multi-repository changes and verify release readiness."
-disable-model-invocation: true
+description: "Use to review pinned candidate changes with acceptance and verification evidence, or when explicitly requested; do not trigger for general code discussion or unpinned work."
 ---
 
 # Review & Harden
@@ -13,7 +12,7 @@ Review a pinned candidate revision across all participating repositories, verify
 1. Pin each candidate repository revision and capture the starting state. Read the linked spec, plan, seed acceptance, repository guidance, and branch/merge rules.
 2. Independently review each repository and cross-repository contracts with `code-review`. Check changed behavior, authorization/data boundaries where relevant, compatibility, test coverage, dependency and integration assumptions, and rollout/rollback readiness. Run `verification-before-completion` checks at the appropriate integration seams.
 3. Record each finding with repository, pinned revision, impact, evidence, and a concrete check. Create a fix seed for every confirmed issue, link it to the relevant spec/plan, and return affected work to Code Space. After fixes, pin new revisions and recheck the affected behavior and cross-repo integration gates.
-4. Confirm acceptance coverage, required suites, worker handoffs, worktree/PR visibility through `wt-ops` and `gh-ops`, and rollout signals. Use `scion` for live handoffs; record durable lessons with `mulch` or run `retro` when useful.
+4. Confirm acceptance coverage, required suites, worker handoffs, worktree/PR visibility through `wt-ops` and `gh-ops`, and rollout signals. Use `scion` for live handoffs; record authorized durable lessons with `mulch`. Offer `/retro` when a retrospective would help; do not invoke it automatically.
 
 ## Exit and approvals
 

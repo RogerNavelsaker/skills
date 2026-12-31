@@ -1,6 +1,6 @@
 ---
 name: idea-wizard
-description: Generate and rank concrete, codebase-grounded improvement ideas for an existing repository, then prepare approved work as specs, plans, and seeds.
+description: Use when the user asks for broad, evidence-grounded improvement discovery for an existing repository; present a ranked shortlist and wait for approval before creating or modifying specs, plans, or seeds.
 ---
 
 Use this skill when the user wants a broad, evidence-grounded improvement backlog for an existing repository. Explore first and present a shortlist for approval before creating or changing work items.

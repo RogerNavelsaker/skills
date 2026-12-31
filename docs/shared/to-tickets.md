@@ -4,7 +4,7 @@ Break an `espalier` spec or plan into tracer-bullet seeds with explicit blocking
 
 ## When to reach for it
 
-You invoke it by typing `/to-tickets`, and the agent will not reach for it on its own. Reach for it when a spec is too large for one focused implementation session.
+Invoke `/to-tickets` directly or allow agent routing after the spec is user-visible and its direction is approved. The breakdown still needs explicit approval before plans, seeds, or dependency edges are published.
 
 ## Common questions
 

@@ -1,7 +1,6 @@
 ---
 name: to-tickets
-description: Break an espalier plan, spec, or the current conversation into tracer-bullet seeds with explicit dependency edges.
-disable-model-invocation: true
+description: Use after the user has seen and approved a spec or plan direction to propose and, after breakdown approval, materialize tracer-bullet seeds with explicit dependency edges; do not trigger for unapproved drafts or general planning chat.
 ---
 
 # To Tickets

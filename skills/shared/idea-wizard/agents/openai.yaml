@@ -1,5 +1,3 @@
 interface:
   display_name: "Idea Wizard"
   short_description: "Find and rank grounded improvement ideas"
-policy:
-  allow_implicit_invocation: false

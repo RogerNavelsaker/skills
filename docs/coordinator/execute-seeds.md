@@ -4,7 +4,7 @@
 
 ## When to reach for it
 
-Invoke `/execute-seeds` after the spec, plan, and graph have passed review and the user has approved the breakdown and dispatch constraints.
+Invoke `/execute-seeds` directly or allow agent routing after the spec, plan, and graph have passed review and the user has approved the breakdown and dispatch constraints. Readiness, worker count, seed scope, placement, and budget must be verified before dispatch.
 
 ## Common questions
 

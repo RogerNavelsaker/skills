@@ -15,6 +15,12 @@ Use `espalier` for specs and `seeds` for the work item that owns them. Preserve 
 
 The draft, critique, tunable three-to-five-round checkpoint, bounded probes, and no-material-gaps convergence rule below apply in every mode.
 
+## Optional evidence and design lenses
+
+The phase procedure below remains authoritative. When independent proposal drafts exist, use the `plan-synthesis` and `plan-audit` Canopy records as optional review briefs inside the existing critique, then verify every claim against the pinned source and close findings in the same spec. For a named external design, use `/research-and-reimagine` to prepare a cited local decision proposal before synthesis. Add `/agent-ergonomics` for an agent-facing interface or `/ux-audit` when the user requests UX evidence or acceptance criteria require it. These lenses are conditional and do not add mandatory rounds or change the user-visible spec gate. See the [Flywheel workflow recipes](../../docs/shared/flywheel-workflows.md).
+
+Canopy is optional: use a known catalog checkout or supplied rendered brief; otherwise follow the skill and the lens's self-contained input/evidence procedure. Never fetch the catalog from the network as a hidden dependency.
+
 ## Process
 
 1. Explore the repo to understand its current state. Use the project's domain glossary vocabulary and respect relevant ADRs. Sketch the highest useful test seams, preferring existing seams and keeping the number small. Check with the user that the proposed seams match their expectations.

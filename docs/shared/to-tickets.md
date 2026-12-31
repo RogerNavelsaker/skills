@@ -10,7 +10,7 @@ Invoke `/to-tickets` directly or allow agent routing from an existing plan or co
 
 **How are dependencies stored?**
 
-Use `seeds dep add <id> <blocker-id>` after all seed IDs exist.
+Use `seeds dep add <id> <blocker-id>` after all seed IDs exist. The existing persisted review checks traceability both from plan outcomes to Seeds and back; the optional Canopy `operator-plan-seed-transfer` brief can make that audit explicit. Keep cross-repository prerequisites as referenced rollout gates.
 
 ## It's working if
 

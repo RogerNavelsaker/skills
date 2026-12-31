@@ -38,13 +38,13 @@ Install worker skills in implementation repositories:
 bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -p -s '*' -y
 ```
 
-Profile indexes list every included skill: [shared](skills/shared/README.md), [coordinator](skills/coordinator/README.md), [worker](skills/worker/README.md), and [prompts](skills/prompts/README.md). See the [profile guide](docs/profiles.md) for additional details.
+Profile indexes list every included skill: [shared](skills/shared/README.md), [coordinator](skills/coordinator/README.md), [worker](skills/worker/README.md), and [prompts](skills/prompts/README.md). See the [profile guide](docs/profiles.md) for additional details. The [Flywheel workflow recipes](docs/shared/flywheel-workflows.md) show how the existing phase skills and optional Canopy briefs fit together.
 
 ## Skill domains
 
 ### Planning & Specs
 
-`idea-wizard`, `grilling`, `grill-me`, `grill-with-docs`, `to-spec`, `to-tickets`
+`idea-wizard`, `grilling`, `grill-me`, `grill-with-docs`, `research-and-reimagine`, `to-spec`, `to-tickets`
 
 ### Triage & Wayfinding
 
@@ -56,7 +56,7 @@ Profile indexes list every included skill: [shared](skills/shared/README.md), [c
 
 ### Implementation & Verification
 
-`codebase-design`, `improve-codebase-architecture`, `diagnosing-bugs`, `tdd`, `dependency-hygiene`, `performance-profiling`, `piping-structured-data`, `exploring`, `code-review`, `peer-review`, `editing-deterministically`, `verification-before-completion`
+`codebase-design`, `improve-codebase-architecture`, `diagnosing-bugs`, `tdd`, `dependency-hygiene`, `performance-profiling`, `piping-structured-data`, `exploring`, `agent-ergonomics`, `ux-audit`, `code-review`, `peer-review`, `editing-deterministically`, `verification-before-completion`
 
 ### Shipping & Retro
 

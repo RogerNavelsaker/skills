@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agent Ergonomics"
+  short_description: "Audit agent-facing tools for safe use and recovery"

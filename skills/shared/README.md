@@ -8,6 +8,7 @@ Skills can be invoked directly with `/skill-name`; agent-invokable skills can al
 bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/shared -g -s '*' -y
 ```
 
+- [agent-ergonomics](agent-ergonomics/SKILL.md)
 - [code-review](code-review/SKILL.md)
 - [codebase-design](codebase-design/SKILL.md)
 - [dependency-hygiene](dependency-hygiene/SKILL.md)
@@ -29,6 +30,7 @@ bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skill
 - [performance-profiling](performance-profiling/SKILL.md)
 - [piping-structured-data](piping-structured-data/SKILL.md)
 - [pr](pr/SKILL.md)
+- [research-and-reimagine](research-and-reimagine/SKILL.md)
 - [research](research/SKILL.md)
 - [retro](retro/SKILL.md)
 - [sync-llm-config](sync-llm-config/SKILL.md)
@@ -36,6 +38,7 @@ bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skill
 - [to-spec](to-spec/SKILL.md)
 - [to-tickets](to-tickets/SKILL.md)
 - [triage](triage/SKILL.md)
+- [ux-audit](ux-audit/SKILL.md)
 - [wayfinder](wayfinder/SKILL.md)
 - [wizard](wizard/SKILL.md)
 - [writing-docs](writing-docs/SKILL.md)

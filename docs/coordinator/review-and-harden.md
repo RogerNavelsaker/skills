@@ -10,7 +10,7 @@ Invoke `/review-and-harden` directly or allow agent routing when pinned implemen
 
 **Does review completion authorize release?**
 
-No. Merge and release remain explicit user approval gates.
+No. Merge and release remain explicit user approval gates. When user tasks or acceptance/release criteria call for UX evidence, `/ux-audit` can review the pinned build or a disposable fixture.
 
 **How are findings handled?**
 

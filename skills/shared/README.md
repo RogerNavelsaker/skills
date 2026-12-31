@@ -30,6 +30,7 @@ bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skill
 - [performance-profiling](performance-profiling/SKILL.md)
 - [piping-structured-data](piping-structured-data/SKILL.md)
 - [pr](pr/SKILL.md)
+- [reality-check](reality-check/SKILL.md)
 - [research-and-reimagine](research-and-reimagine/SKILL.md)
 - [research](research/SKILL.md)
 - [retro](retro/SKILL.md)

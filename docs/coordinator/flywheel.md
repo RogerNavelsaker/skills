@@ -1,0 +1,27 @@
+## What it does
+
+`flywheel` records a durable coordinator index and routes an objective through discovery, planning, implementation, and release review. Its state lets a fresh coordinator resume from explicit artifacts, phase, exit criteria, and next action.
+
+## When to reach for it
+
+Invoke `/flywheel` when an engineering objective needs coordinated work across workflow phases or repositories. Supply repositories, known artifacts, worker/model preferences, budget, approvals, and preferred placement.
+
+## Common questions
+
+**Does it repeat each phase's procedure?**
+
+No. It delegates to the focused transition skills and records phase state.
+
+**Can a new coordinator resume?**
+
+Yes. The coordinator seed and Espalier plan record artifact pins, current phase, checks, decisions, risks, and the next action.
+
+## It's working if
+
+- Coordinator artifacts identify the current phase and its exit evidence.
+- Worker count, placement, budget, and approvals are explicit.
+- A fresh coordinator can validate the recorded pins and resume safely.
+
+## Where it fits
+
+The router delegates planning to [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md) and [to-tickets](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-tickets/SKILL.md), implementation to [execute-seeds](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/execute-seeds/SKILL.md), and final review to [review-and-harden](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/review-and-harden/SKILL.md).

@@ -1,6 +1,6 @@
 ## What it does
 
-Break an `espalier` spec or plan into tracer-bullet seeds with explicit blocking dependencies. Each slice delivers independently verifiable user behavior.
+Break an `espalier` spec or plan into tracer-bullet seeds with explicit blocking dependencies. Each slice delivers independently verifiable user behavior. Multi-agent and cross-repository modes keep agent-home coordination separate from linked implementation plans and seed graphs.
 
 ## When to reach for it
 
@@ -19,4 +19,4 @@ Use `seeds dep add <id> <blocker-id>` after all seed IDs exist.
 
 ## Where it fits
 
-A planning step after [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md); use [wayfinder](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/wayfinder/SKILL.md) when decisions are still foggy. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.
+A planning step after [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md); use [wayfinder](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/wayfinder/SKILL.md) when decisions are still foggy. Its approved graph is ready for [execute-seeds](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/execute-seeds/SKILL.md). The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.

@@ -1,0 +1,22 @@
+---
+name: execute-seeds
+description: "Dispatch ready Seeds through isolated Orca worktrees and verify completed changes."
+disable-model-invocation: true
+---
+
+# Execute Seeds
+
+Advance an approved, reviewed Seeds graph from ready work to verified changes. Accept the owning Espalier spec/plan, repository placements, worker count and preferences, suite requirements, and approvals.
+
+## Prepare and dispatch
+
+1. Read the spec, plan, acceptance criteria, seed graph, repository guidance, workspace branch/merge rules, and current worker/worktree state. Confirm the graph has no cycles and each candidate seed is on the frontier (`seeds ready` / `espalier ready`).
+2. In every target worker environment, validate that required suite binaries are available and report versions/help as evidence. Run `den` setup as configured; do not dispatch work with missing required binaries. Check concrete command flags against local help.
+3. State the worker count, per-worker seed ownership, repository/worktree placement, branch constraints, and user-visible runtime budget. Dispatch only ready seeds through Orca in isolated worktrees with scoped ownership. Provide each worker its seed, linked spec acceptance, required verification commands, and reporting path.
+4. Track state using `seeds` and `espalier`. Use `wt-ops status` and `gh-ops` to keep worktree and review visibility current. Require each worker to show changed behavior, commands and results, commit/branch, and remaining risk under `verification-before-completion` before marking the seed done.
+
+## Advance the frontier
+
+After a worker completes, independently confirm its reported checks and acceptance evidence. Update the seed only when the evidence satisfies acceptance. Recompute the frontier, dispatch newly unblocked work within the approved concurrency and budget, then release the completed worker. Keep all active ownership and worktree states visible. Stop dispatch when no work is ready, required binaries are absent, or the approved budget is exhausted; record the blocker and exact next action in the coordinator artifacts.
+
+Finish when all implementation seeds are verified or an explicit blocker is recorded. Run the plan's integration checks, update Espalier verification, and leave the graph and worktrees in a state Review & Harden can inspect. Respect workspace branch and merge rules; this skill does not approve merge or release.

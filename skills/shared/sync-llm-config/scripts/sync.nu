@@ -51,7 +51,7 @@ def main [
     let home = ('~' | path expand)
     let llm = [$home '.llm'] | path join
     let agents = [$llm 'AGENTS.md'] | path join
-    let targets = [[ $llm 'rules'] | path join [ $llm 'prompts'] | path join]
+    let targets = [([$llm 'rules'] | path join) ([$llm 'prompts'] | path join)]
     let old_agents = if ($agents | path exists) { open --raw $agents } else { '' }
     let new_agents = upsert-managed $old_agents $rules
     let backup_root = [$llm 'backups' (date now | format date '%Y%m%d-%H%M%S')] | path join

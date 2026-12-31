@@ -16,7 +16,9 @@ Use `espalier` for specs and `seeds` for the work item that owns them. Preserve 
 
 Check with the user that these seams match their expectations.
 
-3. Create the spec with `espalier spec create <id> --title "..." --seed <seed-id>`. Create or link its seed with `seeds create` when no owning seed exists. Use `seeds label add <id> <label>` only when the user requested a label or the workflow calls for one.
+3. **Critique the spec in multiple rounds before handoff.** After drafting the `espalier` spec, review it repeatedly with fresh attention to missing edge cases, unstated assumptions, test seam choices, and contradictions with `GLOSSARY.md`, relevant `docs/adr/` decisions, and `mulch` expertise. Resolve findings by revising the spec, then repeat the critique until a pass finds no material gaps. Optionally request a fresh-eyes cross-model review through `orca-ops`; incorporate actionable findings and record any disagreement. Do not move to `to-tickets` until this critique is complete and the user has seen the spec.
+
+4. Create the spec with `espalier spec create <id> --title "..." --seed <seed-id>`. Create or link its seed with `seeds create` when no owning seed exists. Use `seeds label add <id> <label>` only when the user requested a label or the workflow calls for one.
 
 <spec-template>
 

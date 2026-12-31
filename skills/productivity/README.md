@@ -6,4 +6,6 @@
 
 ## Model-invoked
 
+- [grilling](./grilling/SKILL.md): Stress-test a plan, decision, or idea through a round-based interview.
+
 - [writing-for-agents](./writing-for-agents/SKILL.md): Write clear, predictable documents for agents.

@@ -1,6 +1,6 @@
 # Agent Flywheel Skills
 
-A focused library of 18 engineering and productivity skills for the Agent Flywheel toolchain. The skills use the canonical CLIs directly: `seeds`, `espalier`, `mulch`, `scion`, `humus`, `truffle`, `mycelium`, `gh-ops`, `wt-ops`, `orca-ops`, `linehash`, `canopy`, and `den`.
+A focused library of 20 engineering and productivity skills for the Agent Flywheel toolchain. The skills use the canonical CLIs directly: `seeds`, `espalier`, `mulch`, `scion`, `humus`, `truffle`, `mycelium`, `gh-ops`, `wt-ops`, `orca-ops`, `linehash`, `canopy`, and `den`.
 
 ## Install
 
@@ -14,6 +14,7 @@ bunx skills@latest add RogerNavelsaker/skills
 
 - [grill-with-docs](skills/engineering/grill-with-docs/SKILL.md)
 - [init-repo](skills/engineering/init-repo/SKILL.md)
+- [idea-wizard](skills/engineering/idea-wizard/SKILL.md)
 - [improve-codebase-architecture](skills/engineering/improve-codebase-architecture/SKILL.md)
 - [retro](skills/engineering/retro/SKILL.md)
 - [to-spec](skills/engineering/to-spec/SKILL.md)
@@ -40,6 +41,7 @@ bunx skills@latest add RogerNavelsaker/skills
 
 ### Model-invoked
 
+- [grilling](skills/productivity/grilling/SKILL.md)
 - [writing-for-agents](skills/productivity/writing-for-agents/SKILL.md)
 
 See the [agent guidance](AGENTS.md) for repository conventions and the `docs/agents/` references for CLI and domain details.

@@ -1,6 +1,6 @@
 ## What it does
 
-Synthesize the current conversation and codebase understanding into an `espalier` spec without reopening an interview. It preserves settled decisions and marks scope clearly.
+Synthesize the current conversation and codebase understanding into an `espalier` draft without reopening an interview. Link it to its owning Seeds item, then use traceable critique rounds to resolve material gaps while preserving settled decisions and scope.
 
 ## When to reach for it
 
@@ -10,11 +10,12 @@ You invoke it by typing `/to-spec`, and the agent will not reach for it on its o
 
 **Does it ask another round of questions?**
 
-No. It synthesizes what is already known and checks proposed test seams with the user.
+No interview. It synthesizes what is known, checks proposed test seams with the user, and keeps the user visibility gate before `to-tickets`.
 
 ## It's working if
 
 - The spec records the problem, solution, user stories, implementation and testing decisions, and out-of-scope work.
+- The draft is linked to its owning seed, and material critique findings have a contract target and closure check.
 - The next action or artifact is clear to the person using the skill.
 
 ## Where it fits

@@ -1,2 +1,8 @@
 node_modules
 .claude
+
+# Canopy generated runtime state
+.canopy/index.db
+.canopy/index.db-*
+.canopy/index-source.jsonl
+.canopy/*.lock

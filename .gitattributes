@@ -1,0 +1,2 @@
+.canopy/prompts.jsonl merge=canopy-jsonl
+.canopy/schemas.jsonl merge=canopy-jsonl

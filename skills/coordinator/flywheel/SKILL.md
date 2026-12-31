@@ -1,30 +1,30 @@
 ---
 name: flywheel
-description: "Coordinate an approved engineering objective through Flywheel phases, or resume a Flywheel record on request; do not trigger for general chat, raw drafts, or an unapproved work graph."
+description: "Use when the user asks to choose or route among Flywheel workflows; show named choices for a bare request and route a clearly stated goal directly without adding a selection gate."
 disable-model-invocation: true
 ---
 
-# Flywheel
+# Flywheel workflow selector
 
-Run the engineering workflow across one or more repositories and preserve enough durable state for a fresh coordinator to resume. Accept the objective, repository list, existing artifacts, worker/model preferences, budget, approvals, and preferred placement (this machine, set up on this machine, or another explicit location). Ask only for missing choices that block safe dispatch or irreversible actions.
+Flywheel is the collection of workflows in this repository. `/project-delivery` is the optional five-phase path for coordinated delivery; `/reality-check` is an independent read-only assessment of an existing project. Other skills cover discovery, research, specs, Seeds, execution, UX, review, handoff, and retrospectives.
 
-## Record and route
+## Select or route
 
-Use the [Flywheel workflow recipes](../../../docs/shared/flywheel-workflows.md) for conditional workflow combinations, small-work shortcuts, checkpoint fields, and Canopy-optional fallbacks. The phase skills below remain the authoritative procedures; the recipes do not add a second pipeline.
+- If the user names a workflow or states a clear goal that directly matches one, route to that workflow immediately and pass its stated inputs and existing artifact context. Do not ask them to choose again.
+- If the user invokes `/flywheel` without a workflow or actionable objective, show the named choices and when to use each, then wait. Do not create coordinator artifacts or start a phase.
+- For a request to start a phased Flywheel delivery, route to `/project-delivery` with the same objective, repositories, artifact pointers, scope, approvals, budget, placement, and pause preference.
+- For a request to resume an existing Flywheel delivery checkpoint, route to `/project-delivery` with the checkpoint and its artifact pointers unchanged. Preserve current phase and pending approval; do not migrate old records. If the harness needs explicit invocation, return `/project-delivery` with the exact checkpoint context.
 
+## Named choices
 
-Choose the durable coordinator record location once: use the target repository for ordinary single-repository work, and agent-home for cross-repository coordination. Create the coordinator seed and Espalier plan there. Record the objective, repositories, artifact IDs and pinned revisions, current phase, exit criteria, worker/runtime budget, approvals, placement, decisions, open findings, and next action. Update these artifacts at every phase boundary so a fresh coordinator can resume without reconstructing chat context.
+- **Phased project delivery** — `/project-delivery` when the user explicitly chooses the five-phase route or supplies its checkpoint to resume.
+- **Reality check** — `/reality-check` when the user asks whether an existing project's verified behavior and open Seeds meet its intended outcomes.
+- **Idea discovery** — `/idea-wizard`, `/wayfinder`, or `/grilling` while direction or decisions remain open.
+- **External design research** — `/research-and-reimagine` for an explicitly scoped external project/design and a local decision proposal.
+- **Specification** — `/to-spec` for an approved direction that needs a reviewed durable spec.
+- **Seed breakdown** — `/to-tickets` after the reviewed spec is user-visible.
+- **Implementation** — `/execute-seeds` only for an approved, reviewed, ready graph with dispatch constraints approved.
+- **User interface review** — `/ux-audit` when requested or required by acceptance/release criteria; `/agent-ergonomics` for agent-facing tools and workflows.
+- **Pinned candidate hardening** — `/review-and-harden` when implementation evidence is ready; `/retro` when the user explicitly wants durable retrospective lessons.
 
-Invoke each phase through its existing skill as the authoritative procedure. Pass the approved objective, constraints, linked artifact IDs and pinned revisions, worker/model preferences, budget, approvals, and placement from the coordinator record. Do not copy its runbook into the coordinator. Check the invoked skill's exit criteria before advancing and update coordinator artifacts with evidence and the next phase. Honor a user-requested pause between any phases. Stop at an explicitly blocked phase or missing approval, record the blocker and exact resume evidence, and show the next slash command with artifact context when the harness requires explicit invocation. A skill's agent invocation permission never supplies user approval.
-
-1. **Discovery:** invoke `idea-wizard` for evidence-based improvements to existing software when the objective is open. Preserve its ranked-shortlist approval before it creates or modifies work items. For decision mapping, present `/wayfinder`; for human-only manual procedures, present `/wizard`. Add `research`, `truffle`, `mycelium`, and `mulch` where they add evidence or context. Use `canopy` for stable reviewer or worker context when useful.
-2. **Plan Space:** invoke `/to-spec` to draft and critique the spec. When independent drafts, external designs, an agent-facing interface, or required UX evidence make it useful, route through the optional evidence/design lenses described in `/to-spec`; do not make those lenses a default stage. Preserve its reviewed, user-visible spec gate and applicable critique/test-seam checks. In multi-agent mode commission independent research and competing drafts, keep a draft before critique, and expose traceable checks. Preserve the soft three-to-five-round checkpoint and bounded probes.
-3. **Seeds Space:** invoke `/to-tickets` after the spec is user-visible. Require explicit breakdown approval before publishing the plan, seeds, or dependency edges. Keep agent-home coordination/rollout separate from linked per-repo implementation specs and seed graphs. Require independent multi-round review at both levels.
-4. **Code Space:** invoke `/execute-seeds` only after graph review and verified seed readiness; require approved worker count, seed scope, repository/worktree placement, and runtime budget before dispatch.
-5. **Review & Harden:** invoke `/review-and-harden` on a pinned candidate across all participating repositories. Offer `/retro` when appropriate; preserve explicit approvals for merges, releases, and irreversible actions.
-
-## Gates
-
-Request only phase-specific approvals that are required, such as breakdown approval before publishing seeds or explicit authorization before merge/release; do not add an all-phases approval gate. State worker count, repository placement, and runtime budget before dispatch. Record what the user approved. A phase exits only when its authoritative skill's criteria are satisfied and durable artifacts contain evidence, next phase, and remaining risks. Never infer approval for an irreversible action. Keep workers scoped to owned seeds and isolated worktrees; expose status and handoffs.
-
-At every checkpoint report the current phase, completed exit criteria, evidence links, unresolved findings, and next action. If interrupted, the next coordinator reads the coordinator seed and plan, verifies every referenced repo and artifact pin, then checks live Seeds/Espalier state and Orca worker/worktree state (including `wt-ops status`). Reconcile any drift in the coordinator record, preserve valid completed work, and resume the recorded phase's authoritative procedure; never replay a completed phase solely because the conversation is missing. If its next action needs user invocation or a decision, show the exact slash command or ask the narrow question with the artifact context attached.
+A selection response names the matching entry point and the inputs it needs. It does not create, publish, dispatch, or modify anything.

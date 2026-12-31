@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Use when a user requests an implementation breakdown from an existing plan or conversation, or in the Flywheel path after the user has seen the reviewed spec; propose tracer-bullet seeds and require breakdown approval before publishing the plan, seeds, or dependency edges.
+description: Use when a user requests an implementation breakdown from an existing plan or conversation, or in the project-delivery path after the user has seen the reviewed spec; propose tracer-bullet seeds and require breakdown approval before publishing the plan, seeds, or dependency edges.
 ---
 
 # To Tickets

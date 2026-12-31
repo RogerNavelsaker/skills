@@ -38,7 +38,7 @@ Install worker skills in implementation repositories:
 bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -p -s '*' -y
 ```
 
-Profile indexes list every included skill: [shared](skills/shared/README.md), [coordinator](skills/coordinator/README.md), [worker](skills/worker/README.md), and [prompts](skills/prompts/README.md). See the [profile guide](docs/profiles.md) for additional details. The [Flywheel workflow recipes](docs/shared/flywheel-workflows.md) show how the existing phase skills and optional Canopy briefs fit together.
+Profile indexes list every included skill: [shared](skills/shared/README.md), [coordinator](skills/coordinator/README.md), [worker](skills/worker/README.md), and [prompts](skills/prompts/README.md). See the [profile guide](docs/profiles.md) for additional details. The [Flywheel workflow recipes](docs/shared/flywheel-workflows.md) show how independent workflows and the optional five-phase delivery path fit together.
 
 ## Skill domains
 
@@ -52,7 +52,7 @@ Profile indexes list every included skill: [shared](skills/shared/README.md), [c
 
 ### Domain & Memory
 
-`domain-modeling`, `memory-routing`, `research`
+`domain-modeling`, `memory-routing`, `reality-check`, `research`
 
 ### Implementation & Verification
 
@@ -68,9 +68,9 @@ Profile indexes list every included skill: [shared](skills/shared/README.md), [c
 
 ### Coordinator
 
-`flywheel`, `multi-agent`, `multiplexing-tasks`, `execute-seeds`, `review-and-harden`, `repo-ops`
+`flywheel`, `project-delivery`, `multi-agent`, `multiplexing-tasks`, `execute-seeds`, `review-and-harden`, `repo-ops`
 
-The Flywheel coordinator is user-invoked with `/flywheel`; it routes eligible work through agent-invokable `/to-spec`, `/to-tickets`, `/execute-seeds`, and `/review-and-harden`. Each phase remains independently invokable and retains its approval gates.
+Flywheel is the umbrella for this workflow collection: some workflows prepare, review, or continue work outside a delivery cycle. `/flywheel` is a user-only selector; a bare invocation shows named choices without creating artifacts. `/project-delivery` is the five-phase coordinator for an explicitly chosen phased delivery or existing delivery checkpoint. `/reality-check` is an independent, read-only assessment after or outside delivery. The existing phase skills remain directly user- and agent-invokable with their approval gates. See [workflow recipes](docs/shared/flywheel-workflows.md), the [selector](docs/coordinator/flywheel.md), [project delivery](docs/coordinator/project-delivery.md), and [reality check](docs/shared/reality-check.md).
 
 ### Worker
 

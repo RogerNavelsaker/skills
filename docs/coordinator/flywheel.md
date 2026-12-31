@@ -1,30 +1,35 @@
 ## What it does
 
-`flywheel` is user-invoked and records a durable coordinator index while routing an objective through discovery, planning, implementation, and release review. It invokes each phase's existing skill with linked, pinned artifacts and uses that skill's exit criteria to advance. Its state lets a fresh coordinator resume from explicit artifacts, phase, exit criteria, and next action.
+`flywheel` is a user-only selector for the Flywheel workflow collection. It shows named choices for a bare `/flywheel` request without creating artifacts, and routes a clearly stated goal directly to its matching workflow. The collection includes `/project-delivery`, `/reality-check`, and independent discovery, research, planning, review, handoff, and retrospective work.
 
 ## When to reach for it
 
-Invoke `/flywheel` when an engineering objective needs coordination across workflow phases or repositories. Supply repositories, known artifacts, worker/model preferences, budget, approvals, and preferred placement. It honors requested phase pauses and stops when a phase is blocked or approval is missing.
+Invoke `/flywheel` when the user asks which Flywheel workflow fits or uses the selector without naming a task. When the request clearly asks to start or resume phased delivery, route to `/project-delivery` with the original scope and checkpoint context. When the goal explicitly asks for one independent workflow, route directly without an extra choice prompt.
 
 ## Common questions
 
-**Does it repeat each phase's procedure?**
+**Does `/flywheel` start the five-phase path?**
 
-No. It delegates to the focused transition skills and records phase state.
+No. It selects or routes; `/project-delivery` owns the lifecycle and checkpoint reconciliation. If the user clearly asks to start phased delivery, route directly there with the same scope instead of adding a choice question.
 
-**Can a new coordinator resume?**
+**What if a delivery checkpoint has a pending approval?**
 
-Yes. The coordinator seed and Espalier plan record artifact pins, current phase, checks, decisions, risks, and the next action.
+Pass it to `/project-delivery` unchanged. The current phase waits at that gate and does not publish or dispatch.
+
+**What if the project was already released?**
+
+Route a requested outcome/backlog assessment directly to `/reality-check`; it does not restart delivery or create Seeds.
+
+**What happens to an older Flywheel checkpoint?**
+
+It remains valid in place. Pass its current phase, artifact IDs, pins, approvals, and pause preference unchanged to `/project-delivery`; no record migration is required.
 
 ## It's working if
 
-- Coordinator artifacts identify the current phase and its exit evidence.
-- Worker count, placement, budget, and approvals are explicit.
-- A fresh coordinator can validate the recorded pins and resume safely.
+- A bare selector shows appropriate named choices and creates no plan, Seed, or other artifact.
+- Clear intent routes directly without a second workflow-selection gate.
+- Existing delivery checkpoints retain their phase and any pending approval.
 
 ## Where it fits
 
-See the [Flywheel workflow recipes](https://github.com/RogerNavelsaker/skills/blob/main/docs/shared/flywheel-workflows.md) for conditional recipes, Canopy-optional fallback, and checkpoint/resume details.
-
-
-The router delegates planning to [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md) and [to-tickets](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-tickets/SKILL.md), implementation to [execute-seeds](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/execute-seeds/SKILL.md), and final review to [review-and-harden](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/review-and-harden/SKILL.md).
+See [project delivery](https://github.com/RogerNavelsaker/skills/blob/main/docs/coordinator/project-delivery.md) for the five-phase lifecycle, [reality check](https://github.com/RogerNavelsaker/skills/blob/main/docs/shared/reality-check.md) for independent backlog assessment, and [workflow recipes](https://github.com/RogerNavelsaker/skills/blob/main/docs/shared/flywheel-workflows.md) for work before, during, and after delivery.

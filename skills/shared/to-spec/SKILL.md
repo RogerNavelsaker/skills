@@ -1,7 +1,6 @@
 ---
 name: to-spec
-description: "Turn the current conversation into an espalier spec: no interview, just synthesis of what you've already discussed."
-disable-model-invocation: true
+description: "Use for an approved engineering objective that needs a durable Espalier spec, or when the user explicitly asks to draft or review a spec; do not trigger for general chat or raw ideas that still need direction-setting."
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.

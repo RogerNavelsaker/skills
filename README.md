@@ -70,7 +70,7 @@ Profile indexes list every included skill: [shared](skills/shared/README.md), [c
 
 `flywheel`, `multi-agent`, `multiplexing-tasks`, `execute-seeds`, `review-and-harden`, `repo-ops`
 
-The user-invoked coordinator workflow is `/flywheel` → `/to-spec` → `/to-tickets` → `/execute-seeds` → `/review-and-harden`.
+The Flywheel coordinator is user-invoked with `/flywheel`; it routes eligible work through agent-invokable `/to-spec`, `/to-tickets`, `/execute-seeds`, and `/review-and-harden`. Each phase remains independently invokable and retains its approval gates.
 
 ### Worker
 

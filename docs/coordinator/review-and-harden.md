@@ -4,7 +4,7 @@
 
 ## When to reach for it
 
-Invoke `/review-and-harden` when implementation changes and their verification evidence are ready for release review.
+Invoke `/review-and-harden` directly or allow agent routing when pinned implementation changes and their verification evidence are ready for release review. It may offer `/retro` when useful; merge and release still require explicit user approval.
 
 ## Common questions
 

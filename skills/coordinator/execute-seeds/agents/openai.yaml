@@ -1,5 +1,3 @@
 interface:
   display_name: "Execute Seeds"
   short_description: "Dispatch and verify ready implementation seeds"
-policy:
-  allow_implicit_invocation: false

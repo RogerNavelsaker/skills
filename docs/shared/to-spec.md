@@ -4,7 +4,7 @@ Synthesize the current conversation and codebase understanding into an `espalier
 
 ## When to reach for it
 
-You invoke it by typing `/to-spec`, and the agent will not reach for it on its own. Reach for it when the discussion is ready to become a durable specification.
+Invoke `/to-spec` directly or allow agent routing when an approved engineering direction is ready to become a durable specification. General chat and raw ideas that still need direction-setting do not meet this trigger.
 
 ## Common questions
 

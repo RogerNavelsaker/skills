@@ -10,6 +10,12 @@ Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet ver
 
 Use `espalier` for the spec and plan, and `seeds` for work items and dependency edges.
 
+## Scope modes
+
+- **Single-repository (default):** create the plan and graph in the implementation repository as described below.
+- **Multi-agent:** when requested, split coordination/rollout into an agent-home plan and seed graph; create linked implementation specs/plans and actionable seeds in each named repository. Review both levels independently for coverage, acceptance, overlap, blockers, priorities, and cycles before handoff. State repository placement and worker budget before any delegation.
+- **Cross-repository, single-agent:** preserve those same ownership boundaries and link the artifacts; use one graph only when all work has one repository owner.
+
 ## Process
 
 ### 1. Gather context
@@ -64,11 +70,11 @@ Before entering Code Space or handing off implementation, use a **check N times,
 - Every genuine blocking edge is present, and no edge exists without a real gate.
 - The graph is acyclic and its ordering matches the work's priority.
 
-When seed IDs and edges exist, run `seeds insights --format json`, `seeds priority --format json`, and `seeds find-cycles --format json`. Use the outputs to correct missing/overlapping work, blockers, cycles, and priority ordering; rerun the checks after corrections. Only proceed when `seeds find-cycles` confirms no cycle and the insights/priority views agree with the intended frontier.
+When seed IDs and edges exist, run `seeds insights --format json`, `seeds priority --format json`, and `seeds find-cycles --format json`. Use the outputs to correct missing/overlapping work, blockers, cycles, and priority ordering; rerun the checks after corrections. Only proceed when `seeds find-cycles` confirms no cycle and the insights/priority views agree with the intended frontier. In multi-repo mode run the full review and checks independently for the coordination graph and every implementation graph; verify plan coverage and acceptance against its owning spec at each level. Confirm every named command and flag in installed `seeds --help` and subcommand help before use.
 
 ### 6. Publish the plan and seeds
 
-Create the plan with `espalier plan create <id> --title "..." --seed <seed-id> --spec <spec-id> --step <step>`, repeating `--step` for each ordered slice. Create one seed per approved ticket with `seeds create`, then wire each dependency with `seeds dep add <id> <blocker-id>`. Use `seeds update --claim --as <agent>` when claiming work, and `seeds label add <id> <label>` for requested triage labels. Check `espalier ready` and `espalier verify` before handing off. The multi-round seed polish in step 5 must pass before implementation starts.
+Create the plan with `espalier plan create <id> --title "..." --seed <seed-id> --spec <spec-id> --step <step>`, repeating `--step` for each ordered slice. Create one seed per approved ticket with `seeds create`, then wire each dependency with `seeds dep add <id> <blocker-id>`. Use `seeds update --claim --as <agent> <id>` when claiming work, and `seeds label add <id> <label>` for requested triage labels. Check `espalier ready` and `espalier verify <id>` before handing off. The multi-round seed polish in step 5 must pass before implementation starts.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 

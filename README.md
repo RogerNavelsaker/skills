@@ -68,7 +68,9 @@ Profile indexes list every included skill: [shared](skills/shared/README.md), [c
 
 ### Coordinator
 
-`multi-agent`, `multiplexing-tasks`, `repo-ops`
+`flywheel`, `multi-agent`, `multiplexing-tasks`, `execute-seeds`, `review-and-harden`, `repo-ops`
+
+The user-invoked coordinator workflow is `/flywheel` → `/to-spec` → `/to-tickets` → `/execute-seeds` → `/review-and-harden`.
 
 ### Worker
 

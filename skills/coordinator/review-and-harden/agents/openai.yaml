@@ -1,0 +1,5 @@
+interface:
+  display_name: "Review & Harden"
+  short_description: "Review pinned changes and verify release readiness"
+policy:
+  allow_implicit_invocation: false

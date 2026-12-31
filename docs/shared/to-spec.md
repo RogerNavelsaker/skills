@@ -1,6 +1,6 @@
 ## What it does
 
-Synthesize the current conversation and codebase understanding into an `espalier` draft without reopening an interview. Link it to its owning Seeds item, then use traceable critique rounds to resolve material gaps while preserving settled decisions and scope.
+Synthesize the current conversation and codebase understanding into an `espalier` draft without reopening an interview. Link it to its owning Seeds item, then use traceable critique rounds to resolve material gaps while preserving settled decisions and scope. Explicit cross-repository and multi-agent modes preserve the single-repository default while separating coordinator and implementation ownership.
 
 ## When to reach for it
 
@@ -20,4 +20,4 @@ No interview. It synthesizes what is known, checks proposed test seams with the 
 
 ## Where it fits
 
-A planning step after [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/grill-with-docs/SKILL.md) and before [to-tickets](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-tickets/SKILL.md). The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.
+A planning step after [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/grill-with-docs/SKILL.md) and before [to-tickets](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-tickets/SKILL.md). In multi-agent mode it commissions independent research and draft competition within a bounded review budget. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.

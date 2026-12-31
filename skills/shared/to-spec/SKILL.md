@@ -10,15 +10,15 @@ Use `espalier` for specs and `seeds` for the work item that owns them. Preserve 
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
+1. Explore the repo to understand its current state. Use the project's domain glossary vocabulary and respect relevant ADRs. Sketch the highest useful test seams, preferring existing seams and keeping the number small. Check with the user that the proposed seams match their expectations.
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+2. Link or create the owning Seeds item, then create the Espalier draft before critique: `espalier spec create <id> --title "..." --seed <seed-id>`. If no owning seed exists, create one with `seeds create`. Check the installed `espalier spec create --help` and `espalier spec update --help` before using flags; revise the same draft through critique using its supported update interface. Use one `seeds label add <id> <label>` operation only when the user requested a label or the workflow calls for one. Keep supporting narrative linked when it outgrows structured fields; do not duplicate the authoritative contract.
 
-Check with the user that these seams match their expectations.
+3. **Critique the spec in multiple rounds.** Review the draft with fresh attention to edge cases, assumptions, test seams, and contradictions with `GLOSSARY.md`, relevant `docs/adr/` decisions, and `mulch` expertise. Keep each material finding traceable to the contract it challenges and a check that will close it. Resolve findings in the same draft. After each fix, review the changed contract across affected sections and consumers and check for stale references. Group independent findings; use a broader fresh-eyes pass when a shared contract materially changes and for the final review. Optionally request a fresh-eyes cross-model review through `orca-ops`; incorporate actionable findings and record disagreements.
 
-3. **Critique the spec in multiple rounds before handoff.** After drafting the `espalier` spec, review it repeatedly with fresh attention to missing edge cases, unstated assumptions, test seam choices, and contradictions with `GLOSSARY.md`, relevant `docs/adr/` decisions, and `mulch` expertise. Resolve findings by revising the spec, then repeat the critique until a pass finds no material gaps. Optionally request a fresh-eyes cross-model review through `orca-ops`; incorporate actionable findings and record any disagreement. Do not move to `to-tickets` until this critique is complete and the user has seen the spec.
+4. At roughly three to five critique rounds, checkpoint what remains and choose a focused follow-up, a decision, or a bounded runtime probe with a clear pass condition. This is a soft checkpoint, not a cap or grounds to declare convergence; resolve material spec gaps before handoff. Suggest stronger reasoning for initial synthesis or unresolved cross-repo decisions without prescribing a provider, model tier, or version.
 
-4. Create the spec with `espalier spec create <id> --title "..." --seed <seed-id>`. Create or link its seed with `seeds create` when no owning seed exists. Use `seeds label add <id> <label>` only when the user requested a label or the workflow calls for one.
+5. Do not move to `to-tickets` until critique is complete and the user has seen the spec. Preserve the existing user visibility gate and compatibility requirements before handing off.
 
 <spec-template>
 

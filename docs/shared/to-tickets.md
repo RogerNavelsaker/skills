@@ -4,7 +4,7 @@ Break an `espalier` spec or plan into tracer-bullet seeds with explicit blocking
 
 ## When to reach for it
 
-Invoke `/to-tickets` directly or allow agent routing after the spec is user-visible and its direction is approved. The breakdown still needs explicit approval before plans, seeds, or dependency edges are published.
+Invoke `/to-tickets` directly or allow agent routing from an existing plan or conversation. In the Flywheel path, the user must have seen the reviewed spec; the proposed breakdown needs explicit approval before the plan, seeds, or dependency edges are published.
 
 ## Common questions
 

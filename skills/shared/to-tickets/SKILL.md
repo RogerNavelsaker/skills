@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Use after the user has seen and approved a spec or plan direction to propose and, after breakdown approval, materialize tracer-bullet seeds with explicit dependency edges; do not trigger for unapproved drafts or general planning chat.
+description: Use when a user requests an implementation breakdown from an existing plan or conversation, or in the Flywheel path after the user has seen the reviewed spec; propose tracer-bullet seeds and require breakdown approval before publishing the plan, seeds, or dependency edges.
 ---
 
 # To Tickets

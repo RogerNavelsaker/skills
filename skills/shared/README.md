@@ -29,6 +29,7 @@ bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skill
 - [pr](pr/SKILL.md)
 - [research](research/SKILL.md)
 - [retro](retro/SKILL.md)
+- [sync-llm-config](sync-llm-config/SKILL.md)
 - [tdd](tdd/SKILL.md)
 - [to-spec](to-spec/SKILL.md)
 - [to-tickets](to-tickets/SKILL.md)

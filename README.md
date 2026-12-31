@@ -21,3 +21,7 @@ Install only the profile that fits the agent's role. The profile indexes list ea
 - [Worker profile](skills/worker/README.md)
 
 See [agent guidance](AGENTS.md) and [docs/agents](docs/agents/) for repository conventions and CLI references.
+
+## Global configuration
+
+The root [`rules/`](rules/) directory holds shared agent guidance, and [`prompts/`](prompts/) is the source directory for reusable global prompts. The user-invoked [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) streams these files into `~/.llm` and updates its managed `AGENTS.md` block.

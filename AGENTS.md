@@ -11,3 +11,5 @@ Use `--format json` or `--robot` for machine output. Seed status is `in-progress
 Every promoted skill has a reference in its profile README and a page under `docs/<profile>/<skill>.md` when dedicated documentation exists. Keep docs aligned with the skill and the structure in `.agents/writing-docs.md`. User-invoked skills have `disable-model-invocation: true` and `policy.allow_implicit_invocation: false` in `agents/openai.yaml`; model-invoked skills omit both.
 
 Run `npm run check-frontmatter` and `git diff --check` after skill or docs changes.
+
+Root `rules/` contains global guidance and `prompts/` contains global prompt sources. Keep these directories documented in the top-level README and sync them with the shared `sync-llm-config` skill; see `docs/shared/sync-llm-config.md`.

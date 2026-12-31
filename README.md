@@ -89,3 +89,7 @@ nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --link-agents
 ```
 
 See [agent guidance](AGENTS.md) and [docs/agents](docs/agents/) for repository conventions and CLI references.
+
+## Canopy prompt catalog
+
+The Git-tracked [Canopy store](.canopy/prompts.jsonl) contains 58 concise, source-linked adaptations of the [Complete Flywheel Guide](https://agent-flywheel.com/complete-guide). List and discover prompts with `canopy list --tag plan --format json`, render with `canopy render <name>`, or emit a handoff brief with `canopy emit <name> --output <path>`. See [prompts/README.md](prompts/README.md) for pinning and worker handoff guidance, and the [catalog review](docs/shared/flywheel-catalog-review.md) for the complete coverage map and follow-ups. A prompt never grants authorization; explicit approval remains necessary for edits and external or coordination actions.

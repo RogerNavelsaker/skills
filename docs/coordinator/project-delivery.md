@@ -14,7 +14,7 @@ No. Existing Flywheel records without a workflow identity remain valid in place;
 
 **Does reaching a phase boundary authorize the next step?**
 
-No. `/to-spec` keeps its user-visible spec gate, `/to-tickets` keeps breakdown approval before publishing plans/Seeds/edges, dispatch keeps worker/scope/placement/budget authorization, and merge and release remain explicit approval gates.
+No. `/to-spec` keeps its user-visible spec gate, `/to-tickets` keeps breakdown approval before publishing plans/Seeds/edges, dispatch keeps worker/scope/placement/budget authorization. An in-scope PR follows the coordinator reviewed-head merge rule after exact-head checks pass; release remains a separate approval.
 
 ## It's working if
 

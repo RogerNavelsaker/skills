@@ -21,8 +21,8 @@ Use `wt-ops` for worktree-backed branches — isolates each branch in its own di
 - Switch existing: `wt-ops switch <name>`.
 - List all worktrees: `wt-ops list`.
 - Remove + cleanup: `wt-ops remove` (deletes branch if merged).
-- Merge back (unprotected): `wt-ops merge <target>` (squash, rebase, fast-forward, remove worktree).
-- Merge back (protected): For branches like `main` on GitHub, push the branch (`gh-ops branch-push --set-upstream`), open a PR (`gh-ops pr-create`), let CI merge it, and then clean up locally with `wt-ops remove`.
+- Merge back (unprotected): workers hand off and never merge. When asked to complete an in-scope PR/change, a coordinator may use `wt-ops merge <target>` only after required checks pass on the reviewed head, the merge binds that head, and repo policy permits it.
+- Merge back (protected): workers push the task branch and open or update its PR, then hand off. A coordinator completing an in-scope PR pins and reviews its head, verifies required checks on that exact head and mergeability, then rebase-merges that reviewed head using the repository-approved command with head-SHA binding. Stop for failed checks, upstream/fork-of-upstream PRs, or repository restrictions; if the head moves, review the new head and reverify its checks before merging. Direct holds and review-only scope do not authorize a merge. Clean up only after merge.
 - Name pattern: `<kind>/<slug>` (e.g. `feat/auth-rotation`, `fix/csrf-token`).
 - Track upstream on first push: `git push -u origin <name>`.
 - Sync with main: `git fetch origin` followed by `git rebase origin/main` (preferred) or `git merge origin/main`.
@@ -107,7 +107,7 @@ Copy and check off as you go:
 3. Inspect edge cases and generated files that tests may miss.
 4. Coordinate a final peer review via the `peer-review` skill for non-trivial branches.
 5. Prepare a descriptive conventional commit message from the verified diff.
-6. Commit only when the user requested a commit or local instructions authorize it.
+6. After verification, commit only task-owned changes when requested or authorized by repository/workspace rules; follow local branch policy and push only by ordinary push where allowed.
 7. Summarize shipped behavior, tests run, and residual risk.
 8. Call `mem_session_summary` to close out the session memory.
 

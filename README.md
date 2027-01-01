@@ -77,7 +77,7 @@ The shared [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) synch
 nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --link-agents
 ```
 
-`--check` warns when `~/.llm` has drifted and writes nothing; see the [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) for the `on_enter` hook line. Link a repository's project skills for each agent with `nu /workspace/home/main/.agents/skills/link-project-skills/scripts/link.nu --init /workspace/<owner>/<repo>/main`.
+`--check` warns when `~/.llm` has drifted and writes nothing; see the [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) for the `on_enter` hook line. Link a repository's project skills for Claude Code with `nu /workspace/home/main/.agents/skills/link-project-skills/scripts/link.nu --init /workspace/<owner>/<repo>/<branch>`.
 
 See [agent guidance](AGENTS.md) and [docs/agents](docs/agents/) for repository conventions and CLI references.
 

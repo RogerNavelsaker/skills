@@ -4,13 +4,13 @@
 
 ## When to reach for it
 
-Invoke `/review-and-harden` directly or allow agent routing when pinned implementation changes and their verification evidence are ready for release review. It may offer `/retro` when useful; merge and release still require explicit user approval.
+Invoke `/review-and-harden` directly or allow agent routing when pinned implementation changes and their verification evidence are ready for release review. It may offer `/retro` when useful; review-only scope stops at readiness, while an in-scope PR completion follows the coordinator reviewed-head merge rule in canonical operating rules. Release remains a separate explicit approval.
 
 ## Common questions
 
 **Does review completion authorize release?**
 
-No. Merge and release remain explicit user approval gates. When user tasks or acceptance/release criteria call for UX evidence, `/ux-audit` can review the pinned build or a disposable fixture.
+No. Review readiness does not merge a PR; when asked to complete an in-scope PR, the coordinator follows the exact-head merge rule. Release remains a separate explicit approval. When user tasks or acceptance/release criteria call for UX evidence, `/ux-audit` can review the pinned build or a disposable fixture.
 
 **How are findings handled?**
 

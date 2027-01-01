@@ -19,7 +19,7 @@ Use the three CLIs together with clear boundaries:
 2. **Triage PR**:
    - `gh-ops pr-triage <owner/repo> <pr> --json` (metadata, checks, review comments in one call).
 3. **Ship PR**:
-   - `gh-ops pr-ship <owner/repo> <pr> --strategy merge --watch --delete-branch` (never squash unless explicitly requested).
+   - Rebase-merge only after reviewing and pinning the PR head, confirming required checks passed on that exact SHA and the PR is mergeable. Use the repository-approved command only when it binds the reviewed SHA. Under this repository's `AGENTS.md`, use `gh-ops pr-ship <owner/repo> <pr> --strategy rebase` only if it binds that SHA; otherwise stop and ask. Never merge an upstream or fork-of-upstream PR, bypass checks, or override repo policy.
 
 ## 2. Multi-Repo Workflow (Fleet)
 
@@ -33,7 +33,7 @@ Use the three CLIs together with clear boundaries:
 1. Discover/assess impacted repos with `gh-ops assess` / `gh-ops pr-assess`.
 2. Fan out one worker per target repo (`orca-ops fan-out --repo <path>... --name <slug> --spec-file <path> [--agent <agent>]`).
 3. Verify all resulting PRs in one pass with `gh-ops pr-assess --open-only`.
-4. Ship each approved PR with `gh-ops pr-ship`.
+4. For each in-scope PR, the coordinator reviews and pins the head, verifies exact-head checks and mergeability, then rebase-merges with head-SHA binding. Treat a review-only request as readiness work and stop there.
 
 ## 4. Hard-Fork Remote Hygiene
 

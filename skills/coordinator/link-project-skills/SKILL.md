@@ -1,31 +1,28 @@
 ---
 name: link-project-skills
-description: "Link a repository's .agents/skills into .claude/skills, .codex/skills and .gemini/skills as relative symlinks."
+description: "Link a repository's .agents/skills into .claude/skills as a relative compatibility symlink."
 disable-model-invocation: true
 ---
 
 # Link project skills
 
-Run `scripts/link.nu` to make a repository's project skills visible to Claude Code, Codex, and Gemini. The repository keeps its skills in `.agents/skills/`; each agent directory gets `skills` as a relative symlink to `../.agents/skills`.
+Run `scripts/link.nu` to make a repository's project skills visible to Claude Code. The repository keeps its skills in `.agents/skills/`; `.claude/skills` is the only compatibility link and points to `../.agents/skills`.
+
+Pass the target repository explicitly when invoking the helper from Home or another checkout:
 
 ```nu
-nu scripts/link.nu
-nu scripts/link.nu /path/to/repo
-nu scripts/link.nu --init /workspace/<owner>/<repo>/main
-nu scripts/link.nu --init --dry-run
-nu scripts/link.nu --init --check
-nu scripts/link.nu --init --no-instruction-links
-nu scripts/link.nu --dry-run
-nu scripts/link.nu --check
+nu scripts/link.nu /workspace/<owner>/<repo>/<branch>
+nu scripts/link.nu --init /workspace/<owner>/<repo>/<branch>
+nu scripts/link.nu --init --dry-run /workspace/<owner>/<repo>/<branch>
+nu scripts/link.nu --init --check /workspace/<owner>/<repo>/<branch>
+nu scripts/link.nu --dry-run /workspace/<owner>/<repo>/<branch>
+nu scripts/link.nu --check /workspace/<owner>/<repo>/<branch>
 ```
 
-- Default mode does not create `.agents/skills`; if it is absent, the script says so and exits successfully.
-- `--init` creates missing `.agents/skills/.gitkeep`, agent skill links, and root `CLAUDE.md`/`GEMINI.md` links when `AGENTS.md` exists. If `AGENTS.md` is absent, both instruction links are skipped and the skills setup still completes. Use `--no-instruction-links` when the repository forbids instruction links.
-- `--init` never replaces any existing path, including broken symlinks; conflicting or escaping paths are reported and left unchanged. Correct links are idempotent no-ops.
-- In `--init` mode, `--dry-run` prints planned creations without writing, and `--check` writes nothing and exits 1 for missing setup or conflicts. With absent `AGENTS.md`, instruction links are reported as skipped. Existing `AGENTS.md` must resolve to a file; directories and broken links are reported as invalid.
-- Run `nu scripts/test-init-mixed-conflict.nu` to verify that one blocked destination does not prevent valid sibling links from being created.
-- Link already correct: no change.
-- Existing directory holding only links into `.agents/skills`, or nothing: replaced with the link.
-- Anything else (real files, foreign links, links elsewhere): that tool is left unchanged, reported, and the script exits 1.
-- `--dry-run` prints planned actions without writing.
-- `--check` writes nothing and exits 1 when any link is missing, wrong, or conflicting.
+- Default mode only manages `.claude/skills`. It does not create `.agents/skills`; if the source is absent, it reports that no link is needed.
+- `--init` creates missing `.agents/skills/.gitkeep` and `.claude/skills -> ../.agents/skills`. Existing paths are preserved; conflicting destinations are reported and make the command exit 1.
+- `--init` leaves `.codex/skills` and `.gemini/skills` untouched and never creates `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, or `AGENTS.override.md`.
+- `--dry-run` prints planned actions without writing. `--check` writes nothing and exits 1 when `.claude/skills` or init setup is missing, or a conflict exists.
+- Default mode retains safe migration for `.claude/skills`: it can replace a wrong symlink into `.agents/skills` or a directory containing only links into that source. Files, foreign links, and directories with other contents are preserved and reported.
+- Existing source and parent paths must resolve inside the target repository. Escaping paths are reported and left unchanged.
+- Run `nu scripts/test-init.nu` for disposable Nushell fixtures covering fresh init, idempotence, conflicts, dry-run/check, and untouched Codex/Gemini paths.

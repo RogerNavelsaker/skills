@@ -10,3 +10,19 @@ For clear, explicitly authorized local work, inspect, implement, and verify with
 - Protect credentials and private user data. Do not print secrets or scan/move unrelated data without approval.
 - Do not run model-backed requests, load/unload models, restart services, or change remote-host configuration without explicit approval.
 - Pi uses ~/.pi/agent by default; a project profile applies only when PI_CODING_AGENT_DIR selects it, and then it is authoritative.
+
+## `/workspace` checkout conventions
+
+For repositories under `/workspace`, keep repository agent instructions in root `AGENTS.md`; do not add `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, `AGENTS.override.md`, or symlink aliases. Keep repo-specific skills in `.agents/skills`; the only compatibility link is `.claude/skills -> ../.agents/skills`.
+
+Use `/workspace/<owner>/<repo>/<branch>/` for branch checkouts, with the default checkout under `<repo>/<default-branch>` and task/worktree checkouts as siblings. Run Git, devenv, Pi, and project commands from the branch checkout. Read `/workspace/BRANCHING.md` as the branch-policy authority. For `@nixpkgs/*`, `main` is canonical; packaging lanes such as `sync:source`, `sync:github-source`, `sync:github-release`, and `sync:npm-source` belong in scripts, manifests, and workflows rather than branch names.
+
+Preserve checkout and ref state: prune worktrees or delete refs only with explicit authorization. Put scratch data on disk-backed repo storage or `$HOME/.cache`, not `/tmp`.
+
+## Coding delivery
+
+After explicitly requested coding work, run the repository verification gate, inspect `git status --short` and `git diff --cached`, then commit only task-owned changes and ordinarily push the task branch. Preserve existing staged, unstaged, and untracked work. Use a task branch when the current branch is protected or contains unrelated commits; use ordinary pushes and keep shared history. Follow target `AGENTS.md` and `/workspace/BRANCHING.md` restrictions, including local-only task branches. For forks, push only to `origin`; do not create remotes or credentials as a side effect. Keep secrets out of commits and reports. For committed flakes, pin published remote inputs in `flake.lock` and keep local `path:/workspace/...` inputs out of `flake.nix`; verify and commit a changed shared dependency; push it only when target policy permits. Update consumers only after its published remote revision exists, then refresh the lock. Report commit hashes, pushed branches, verification results, and blockers.
+
+## Coordinator reviewed-PR merge
+
+When asked to complete an in-scope PR, the coordinator reads and records its diff at a head SHA, verifies required checks passed on that exact head and the PR is mergeable, then rebase-merges that reviewed head by default. Bind the merge to the reviewed SHA with `gh pr merge --rebase --match-head-commit <reviewed-sha>` or an allowed equivalent that provides the same binding; do not squash, create merge commits, force-push, or bypass checks. Workers never merge. Wait for running required checks; if checks fail, scope differs, the PR is upstream or a fork-of-upstream, or repository policy restricts merge, stop and ask. If the head moves, review the new head and reverify its checks before merging. A review-only request, direct user hold, or do-not-merge instruction does not authorize merging. Keep release and other separately gated actions behind their existing approvals.

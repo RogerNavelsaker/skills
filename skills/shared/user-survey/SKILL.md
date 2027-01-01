@@ -1,7 +1,6 @@
 ---
 name: user-survey
 description: Ask clarifying questions one at a time with choices and a recommendation.
-disable-model-invocation: true
 ---
 
 Use when the cost of a wrong assumption is higher than the cost of one extra round-trip. Default mode is direct execution (see AGENTS.md); this skill is the deliberate exception.

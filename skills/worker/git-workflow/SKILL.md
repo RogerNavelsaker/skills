@@ -11,7 +11,7 @@ Pick one before proceeding:
 - **Finishing a branch** (verification gate, peer review, conventional commit, session cleanup) → jump to "Finishing a branch (end-of-branch shipping)".
 - **Production fire** (live bug, broken deploy, hotfix) → stop here, route to [incident-response](../shared/incident-response/SKILL.md).
 
-Run git commands directly in the shell. Read state before mutating; force-push only with `--force-with-lease` and explicit coordination on shared branches.
+Run git commands directly in the shell. Read state before mutating. Push with ordinary fast-forward pushes only; preserve published branch history.
 
 ## Branching
 
@@ -21,19 +21,19 @@ Use `wt-ops` for worktree-backed branches — isolates each branch in its own di
 - Switch existing: `wt-ops switch <name>`.
 - List all worktrees: `wt-ops list`.
 - Remove + cleanup: `wt-ops remove` (deletes branch if merged).
-- Merge back (unprotected): workers hand off and never merge. When asked to complete an in-scope PR/change, a coordinator may use `wt-ops merge <target>` only after required checks pass on the reviewed head, the merge binds that head, and repo policy permits it.
-- Merge back (protected): workers push the task branch and open or update its PR, then hand off. A coordinator completing an in-scope PR pins and reviews its head, verifies required checks on that exact head and mergeability, then rebase-merges that reviewed head using the repository-approved command with head-SHA binding. Stop for failed checks, upstream/fork-of-upstream PRs, or repository restrictions; if the head moves, review the new head and reverify its checks before merging. Direct holds and review-only scope do not authorize a merge. Clean up only after merge.
+- Merge back (unprotected): workers hand off and never merge. Coordinators follow the repository integration procedure; for an in-scope PR, use only a rebase strategy that binds the reviewed head and creates no squash or merge commit.
+- Merge back (protected): workers push the task branch and open or update its PR, then hand off. When coding work is authorized on an in-scope PR, the coordinator pins and reviews its head, verifies required checks on that exact head and mergeability, then rebase-merges that reviewed head using the repository-approved command with head-SHA binding. Stop for failed checks, upstream/fork-of-upstream PRs, or repository restrictions; if the head moves, review the new head and reverify its checks before merging. Direct holds, do-not-merge instructions, and review-only scope do not authorize a merge. Clean up only after merge.
 - Name pattern: `<kind>/<slug>` (e.g. `feat/auth-rotation`, `fix/csrf-token`).
 - Track upstream on first push: `git push -u origin <name>`.
-- Sync with main: `git fetch origin` followed by `git rebase origin/main` (preferred) or `git merge origin/main`.
+- Before first push, sync with main using `git fetch origin` followed by `git rebase origin/main`; use interactive rebase for cleanup.
 
 Fallback to native `git switch -c` when worktrees are unavailable.
 
 ## Rebase
 
-- Interactive cleanup before review: `git rebase -i origin/main`. Reorder, squash, fixup, reword.
-- Abort on confusion: `git rebase --abort`. Never proceed past unresolved conflicts.
-- After force-pushing a rebased branch: notify reviewers; never rebase a branch others have based work on without coordination.
+- Before first push, use `git rebase -i origin/main` to reorder, squash, fixup, or reword task commits.
+- Abort on confusion with `git rebase --abort`; never proceed past unresolved conflicts.
+- Once a branch is published, preserve it: do not force-push or rewrite it. If an updated base requires rewriting a published branch, keep the published branch intact and use a new task branch only when repository policy permits; cherry-pick or reapply the task commits there and push it normally. If policy does not permit a new branch, stop and report the blocker.
 
 ## Conflict Resolution
 
@@ -70,8 +70,7 @@ Worktrees of the same repository share one stash. Do not run bare `git stash pop
 
 ## Safety
 
-- Never `--force` push without `--force-with-lease`.
-- Never rewrite shared branch history without explicit coordination.
+- Never force-push or rewrite published/shared branch history; preserve it and use a permitted new task branch or report the blocker.
 - Inspect `git diff --stat` before any rebase or merge.
 - For destructive ops, dry-run with `--dry-run` when supported.
 

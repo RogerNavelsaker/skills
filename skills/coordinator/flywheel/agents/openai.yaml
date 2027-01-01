@@ -1,5 +1,0 @@
-interface:
-  display_name: "Flywheel"
-  short_description: "Select among independent Flywheel workflows"
-policy:
-  allow_implicit_invocation: false

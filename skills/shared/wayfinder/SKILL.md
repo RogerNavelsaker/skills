@@ -1,12 +1,25 @@
 ---
 name: wayfinder
-description: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.
+description: Use as a user-only entry point for the Flywheel workflow collection or to map a large, uncertain effort as decision tickets; independently selected workflows route directly, while map sessions retain their one-decision boundary.
 disable-model-invocation: true
 ---
 
 A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn't visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo's issue tracker, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.
 
 The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
+
+## Choose a workflow before mapping
+
+`/wayfinder` is the user-only entry point for this workflow collection. If the user invokes it without a workflow, a loose idea, or a map reference, show the named choices and when to use them; create or read no project artifacts. If the user clearly selected a workflow, route directly to its skill without an extra choice gate.
+
+- **Loose idea with unresolved destination or decisions:** continue with Wayfinder charting below.
+- **Start or resume phased delivery:** route to `/project-delivery` with the same objective, scope, repository, artifact pointers, approvals, budget, placement, and pause preference.
+- **Existing-project outcome/backlog assessment:** route to `/reality-check`; this is read-only and does not create Seeds or start implementation.
+- **Other explicit workflows:** use the named owning skill for discovery, external-design research, specification, Seed breakdown, implementation, UX/agent review, pinned candidate hardening, or retrospective work.
+
+An existing Wayfinder map reference is an Espalier map record (commonly identified with `wayfinder:map`) plus its linked decision Seeds. A delivery checkpoint is a coordinator record with a current phase and linked project artifacts. Use the user's intent and artifact type to distinguish them; never interpret an arbitrary map or plan as execution authorization. The one-decision-per-session limit below applies only while working through a Wayfinder map, not to an independently selected workflow.
+
+If the selected skill is absent from the installed profile or the harness requires a separate invocation, return its exact slash command, required context, and applicable profile. For example, `/project-delivery` is in the coordinator profile; shared-only installs can use `/reality-check` directly. Keep checkpoint pins, pending approvals, and requested pauses unchanged when routing or resuming.
 
 ## Plan, don't do
 

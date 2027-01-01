@@ -24,4 +24,4 @@ No. `/to-spec` keeps its user-visible spec gate, `/to-tickets` keeps breakdown a
 
 ## Where it fits
 
-It is one workflow in the broader Flywheel collection, not the selector itself. `/flywheel` routes among named workflows; `/reality-check` can independently assess a completed or active project. See the [workflow recipes](https://github.com/RogerNavelsaker/skills/blob/main/docs/shared/flywheel-workflows.md).
+It is one workflow in the broader Flywheel collection, not a selector. `/wayfinder` can route a clear delivery request here while preserving scope and checkpoint context; `/reality-check` can independently assess a completed or active project. See the [workflow recipes](https://github.com/RogerNavelsaker/skills/blob/main/docs/shared/flywheel-workflows.md).

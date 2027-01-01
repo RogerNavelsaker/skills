@@ -44,7 +44,7 @@ Profile indexes list every included skill: [shared](skills/shared/README.md), [c
 
 ### Planning & Specs
 
-`idea-wizard`, `grilling`, `grill-me`, `grill-with-docs`, `research-and-reimagine`, `to-spec`, `to-tickets`
+`idea-wizard`, `grilling`, `grill-me`, `grill-with-docs`, `product-interrogation`, `research-and-reimagine`, `to-spec`, `to-tickets`, `user-survey`
 
 ### Triage & Wayfinding
 

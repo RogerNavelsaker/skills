@@ -68,9 +68,9 @@ Profile indexes list every included skill: [shared](skills/shared/README.md), [c
 
 ### Coordinator
 
-`flywheel`, `project-delivery`, `multi-agent`, `multiplexing-tasks`, `execute-seeds`, `review-and-harden`, `repo-ops`
+`project-delivery`, `multi-agent`, `multiplexing-tasks`, `execute-seeds`, `review-and-harden`, `repo-ops`
 
-Flywheel is the umbrella for this workflow collection: some workflows prepare, review, or continue work outside a delivery cycle. `/flywheel` is a user-only selector; a bare invocation shows named choices without creating artifacts. `/project-delivery` is the five-phase coordinator for an explicitly chosen phased delivery or existing delivery checkpoint. `/reality-check` is an independent, read-only assessment after or outside delivery. The existing phase skills remain directly user- and agent-invokable with their approval gates. See [workflow recipes](docs/shared/flywheel-workflows.md), the [selector](docs/coordinator/flywheel.md), [project delivery](docs/coordinator/project-delivery.md), and [reality check](docs/shared/reality-check.md).
+Flywheel is the umbrella for this workflow collection: some workflows prepare, review, or continue work outside a delivery cycle. `/wayfinder` is a user-only selector when asked to choose a workflow, and it remains the decision-map skill for loose ideas and map references. `/project-delivery` is the five-phase coordinator for an explicitly chosen phased delivery or existing delivery checkpoint. `/reality-check` is an independent, read-only assessment after or outside delivery. The existing phase skills remain directly user- and agent-invokable with their approval gates. See [workflow recipes](docs/shared/flywheel-workflows.md), [Wayfinder](docs/shared/wayfinder.md), [project delivery](docs/coordinator/project-delivery.md), and [reality check](docs/shared/reality-check.md).
 
 ### Worker
 

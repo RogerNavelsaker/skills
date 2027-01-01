@@ -35,7 +35,7 @@ def init-link [dest: string, target: string, dry_run: bool, check: bool] {
     } else if $check {
         print -e $"needs link: ($dest) -> ($target)"
         $failed = true
-    } else if $dry_run { print $"would link: ($dest) -> ($target)" } else { ^ln -s $target $dest; print $"linked: ($dest) -> ($target)" }
+    } else if $dry_run { print $"would link: ($dest) -> ($target)" } else { ^ln -sT -- $target $dest; print $"linked: ($dest) -> ($target)" }
     $failed
 }
 
@@ -63,7 +63,7 @@ def main [repo: string = '.' --init --dry-run --check --no-instruction-links] {
         let gitkeep = [$src '.gitkeep'] | path join
         let gkind = (try { $gitkeep | path type } catch { 'missing' } | default 'missing')
         if not $src_safe { print -e $"conflict: ($src): skills directory is unavailable or escapes repository; agent skill links skipped"; $failed = true } else if $gkind == 'missing' {
-            if $check { print -e $"needs file: ($gitkeep)"; $failed = true } else if $dry_run { print $"would create file: ($gitkeep)" } else { touch $gitkeep; print $"created file: ($gitkeep)" }
+            if $check { print -e $"needs file: ($gitkeep)"; $failed = true } else if $dry_run { print $"would create file: ($gitkeep)" } else { '' | save $gitkeep; print $"created file: ($gitkeep)" }
         } else if $gkind != 'file' { print -e $"conflict: ($gitkeep): existing ($gkind) path; left unchanged"; $failed = true }
         for tool in $tool_dirs {
             if not $src_safe { break }
@@ -75,17 +75,24 @@ def main [repo: string = '.' --init --dry-run --check --no-instruction-links] {
             } else if $pkind != 'dir' or not (inside-source (real-path $parent) $root_real) {
                 print -e $"conflict: ($parent): blocking or escaping path; left unchanged"; $failed = true; continue
             }
-            $failed = $failed or (init-link $dest $link_target $dry_run $check)
+            let link_failed = (init-link $dest $link_target $dry_run $check)
+            if $link_failed { $failed = true }
         }
         let agents_file = [$root 'AGENTS.md'] | path join
         if not $no_instruction_links {
-        for name in ['CLAUDE.md' 'GEMINI.md'] {
-            let dest = [$root $name] | path join
-            let kind = (try { $dest | path type } catch { 'missing' } | default 'missing')
-            if $kind == 'missing' {
-                if not ($agents_file | path exists) { print $"skipped: ($dest), AGENTS.md is absent" } else if $check { print -e $"needs link: ($dest) -> AGENTS.md"; $failed = true } else if $dry_run { print $"would link: ($dest) -> AGENTS.md" } else { ^ln -s 'AGENTS.md' $dest; print $"linked: ($dest) -> AGENTS.md" }
-            } else if $kind == 'symlink' and (^readlink $dest | str trim) == 'AGENTS.md' { print $"ok: ($dest) already links to AGENTS.md" } else { print -e $"conflict: ($dest): existing ($kind) path; left unchanged"; $failed = true }
-        }
+            let agents_kind = (try { $agents_file | path type } catch { 'missing' } | default 'missing')
+            let agents_real_kind = if $agents_kind == 'missing' { 'missing' } else { try { (real-path $agents_file) | path type } catch { 'missing' } | default 'missing' }
+            if $agents_kind != 'missing' and $agents_real_kind != 'file' {
+                print -e $"invalid AGENTS.md: expected a file, found ($agents_real_kind); instruction links skipped"
+                $failed = true
+            }
+            for name in ['CLAUDE.md' 'GEMINI.md'] {
+                let dest = [$root $name] | path join
+                let kind = (try { $dest | path type } catch { 'missing' } | default 'missing')
+                if $kind == 'missing' {
+                    if $agents_kind == 'missing' { print $"skipped: ($dest), AGENTS.md is absent" } else if $agents_real_kind != 'file' { } else if $check { print -e $"needs link: ($dest) -> AGENTS.md"; $failed = true } else if $dry_run { print $"would link: ($dest) -> AGENTS.md" } else { ^ln -sT -- 'AGENTS.md' $dest; print $"linked: ($dest) -> AGENTS.md" }
+                } else if $kind == 'symlink' and (^readlink $dest | str trim) == 'AGENTS.md' { print $"ok: ($dest) already links to AGENTS.md" } else { print -e $"conflict: ($dest): existing ($kind) path; left unchanged"; $failed = true }
+            }
         }
         if $failed { exit 1 }; return
     }

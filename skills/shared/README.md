@@ -22,6 +22,7 @@ bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skill
 - [improve-codebase-architecture](improve-codebase-architecture/SKILL.md)
 - [incident-response](incident-response/SKILL.md)
 - [init-repo](init-repo/SKILL.md)
+- [link-project-skills](link-project-skills/SKILL.md)
 - [investigating-rigor](investigating-rigor/SKILL.md)
 - [managing-environments](managing-environments/SKILL.md)
 - [memory-routing](memory-routing/SKILL.md)

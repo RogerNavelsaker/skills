@@ -64,7 +64,7 @@ Profile indexes list every included skill: [shared](skills/shared/README.md), [c
 
 ### Meta & Authoring
 
-`writing-docs`, `writing-for-agents`, `writing-skills`, `managing-environments`, `nushell`, `sync-llm-config`, `wizard`
+`writing-docs`, `writing-for-agents`, `writing-skills`, `managing-environments`, `nushell`, `sync-llm-config`, `link-project-skills`, `wizard`
 
 ### Coordinator
 
@@ -87,6 +87,8 @@ The shared [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) synch
 ```sh
 nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --link-agents
 ```
+
+`--check` warns when `~/.llm` has drifted and writes nothing; see the [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) for the `on_enter` hook line. Link a repository's project skills for each agent with `nu ~/.agents/skills/link-project-skills/scripts/link.nu`.
 
 See [agent guidance](AGENTS.md) and [docs/agents](docs/agents/) for repository conventions and CLI references.
 

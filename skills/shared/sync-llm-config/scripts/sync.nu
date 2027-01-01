@@ -28,14 +28,14 @@ def load-files [repo: string, branch: string, source: string, directory: string]
 
 def upsert-managed [existing: string, rule_files: list] {
     let includes = ($rule_files | each {|item| $'@~/.llm/($item.path)'} | str join "\n")
-    let block = $'($begin_marker)\n($includes)\n($end_marker)'
+    let block = $"($begin_marker)\n($includes)\n($end_marker)"
     if ($existing | str contains $begin_marker) and ($existing | str contains $end_marker) {
         let before = ($existing | split row $begin_marker | get 0)
         let after = ($existing | split row $end_marker | skip 1 | str join $end_marker)
         $'($before)($block)($after)'
     } else {
         let separator = if ($existing | is-empty) or ($existing | str ends-with "\n") { '' } else { "\n" }
-        $'($existing)($separator)\n($block)\n'
+        $"($existing)($separator)\n($block)\n"
     }
 }
 

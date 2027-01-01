@@ -1,6 +1,6 @@
 ## What it does
 
-`sync-llm-config` streams global rules and prompts from the skills repository into `~/.llm`, then maintains a marked include block in `~/.llm/AGENTS.md`. It can read from GitHub or a local checkout and can link Claude, Codex, and Gemini agent files to the same guidance file.
+`sync-llm-config` streams global rules and prompts from the skills repository into `~/.llm`, then maintains a marked block in `~/.llm/AGENTS.md` that holds the rule contents inline, because Codex does not expand `@` imports. It can read from GitHub or a local checkout and can link Claude, Codex, and Gemini agent files to the same guidance file.
 
 ## When to reach for it
 
@@ -14,7 +14,7 @@ Invoke this user-only skill when updating the global LLM configuration from this
 
 ## It's working if
 
-The rule and prompt files appear under `~/.llm`, and the managed include block in `~/.llm/AGENTS.md` lists each synced rule file while surrounding content remains intact.
+The rule and prompt files appear under `~/.llm`, and the managed block in `~/.llm/AGENTS.md` contains each synced rule file's contents in path order while surrounding content remains intact.
 
 ## Where it fits
 

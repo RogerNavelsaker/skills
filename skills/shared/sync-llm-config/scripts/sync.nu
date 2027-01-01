@@ -27,15 +27,23 @@ def load-files [repo: string, branch: string, source: string, directory: string]
 }
 
 def upsert-managed [existing: string, rule_files: list] {
-    let includes = ($rule_files | each {|item| $'@~/.llm/($item.path)'} | str join "\n")
-    let block = $"($begin_marker)\n($includes)\n($end_marker)"
+    let sorted = ($rule_files | sort-by path)
+    for item in $sorted {
+        for marker in [$begin_marker $end_marker] {
+            if ($item.content | str contains $marker) {
+                error make {msg: $"($item.path) contains managed marker ($marker); refusing to write"}
+            }
+        }
+    }
+    let body = ($sorted | each {|item| $item.content | str trim --right --char "\n"} | str join "\n\n")
+    let block = $"($begin_marker)\n($body)\n($end_marker)"
     if ($existing | str contains $begin_marker) and ($existing | str contains $end_marker) {
         let before = ($existing | split row $begin_marker | get 0)
         let after = ($existing | split row $end_marker | skip 1 | str join $end_marker)
         $'($before)($block)($after)'
     } else {
-        let separator = if ($existing | is-empty) or ($existing | str ends-with "\n") { '' } else { "\n" }
-        $"($existing)($separator)\n($block)\n"
+        let prefix = if ($existing | is-empty) { '' } else if ($existing | str ends-with "\n") { "\n" } else { "\n\n" }
+        $"($existing)($prefix)($block)\n"
     }
 }
 

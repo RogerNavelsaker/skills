@@ -1,8 +1,8 @@
 # Worker skills
 
-Focused implementation and verification skills. Install only in implementation repositories that need them.
+Focused implementation and verification skills. Install globally alongside the shared profile.
 ```sh
-bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -p -s '*' -y
+bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -g -s '*' -y
 ```
 
 - [editing-deterministically](editing-deterministically/SKILL.md)

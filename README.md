@@ -24,10 +24,10 @@ Install the coordinator (main-agent) profile in your home repository:
 bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/coordinator -p -s '*' -y
 ```
 
-Install worker skills in implementation repositories:
+Install the worker profile globally:
 
 ```sh
-bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -p -s '*' -y
+bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -g -s '*' -y
 ```
 
 Profile indexes list every included skill: [shared](skills/shared/README.md), [coordinator](skills/coordinator/README.md), [worker](skills/worker/README.md). See the [profile guide](docs/profiles.md) for additional details. The [Flywheel workflow recipes](docs/shared/flywheel-workflows.md) show how independent workflows and the optional five-phase delivery path fit together.
@@ -77,7 +77,7 @@ The shared [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) synch
 nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --link-agents
 ```
 
-`--check` warns when `~/.llm` has drifted and writes nothing; see the [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) for the `on_enter` hook line. Link a repository's project skills for each agent with `nu ~/.agents/skills/link-project-skills/scripts/link.nu --init`.
+`--check` warns when `~/.llm` has drifted and writes nothing; see the [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) for the `on_enter` hook line. Link a repository's project skills for each agent with `nu /workspace/home/main/.agents/skills/link-project-skills/scripts/link.nu --init /workspace/<owner>/<repo>/main`.
 
 See [agent guidance](AGENTS.md) and [docs/agents](docs/agents/) for repository conventions and CLI references.
 

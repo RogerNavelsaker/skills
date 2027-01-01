@@ -19,4 +19,4 @@ No. Both stay lazy until terminology or a real decision needs recording.
 
 ## Where it fits
 
-A one-time workspace setup. It provides the foundation used by [triage](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/triage/SKILL.md), [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md), and other skills. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.
+A one-time workspace setup. It provides the foundation used by [triage](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/triage/SKILL.md), [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md), and other skills. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.

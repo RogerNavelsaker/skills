@@ -10,7 +10,7 @@ You invoke it by typing `/grill-me`, and the agent will not reach for it on its 
 
 **What if the topic turns into a software change?**
 
-Carry the settled conversation into [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/grill-with-docs/SKILL.md) or [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md).
+Carry the settled conversation into [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/grill-with-docs/SKILL.md) or [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md).
 
 ## It's working if
 
@@ -19,4 +19,4 @@ Carry the settled conversation into [grill-with-docs](https://github.com/RogerNa
 
 ## Where it fits
 
-A standalone planning conversation alongside [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/grill-with-docs/SKILL.md). The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.
+A standalone planning conversation alongside [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/grill-with-docs/SKILL.md). The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.

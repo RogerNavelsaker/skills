@@ -1,6 +1,6 @@
 # Agent Flywheel Skills
 
-This repository organizes skills into four profiles: `skills/shared/`, `skills/coordinator/`, `skills/worker/`, and `skills/prompts/`. Keep each profile README aligned with its skill directories and the top-level README aligned with all profiles. Profile installation guidance is in `docs/profiles.md`.
+This repository organizes skills into three profiles: `skills/shared/`, `skills/coordinator/`, and `skills/worker/`. Keep each profile README aligned with its skill directories and the top-level README aligned with all profiles. Profile installation guidance is in `docs/profiles.md`.
 
 Before editing, inspect the nearest instructions and git status, including staged changes and worktrees. Preserve user changes. Do not reset, clean, overwrite, or stash them without authorization.
 

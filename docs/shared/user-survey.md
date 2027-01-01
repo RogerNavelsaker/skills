@@ -4,11 +4,11 @@
 
 ## When to reach for it
 
-Use it when a wrong assumption costs more than one extra round-trip: several dependent decisions, irreversible or expensive choices, conflicting project signals that only the user can resolve, or surveys whose deliverable is the user's preference. It is user-invoked only; the model does not start survey loops on its own.
+Use it when a wrong assumption costs more than one extra round-trip: several dependent decisions, irreversible or expensive choices, conflicting project signals that only the user can resolve, or surveys whose deliverable is the user's preference. The agent may invoke it for those cases; a single small clarification should still be asked inline.
 
 ## Common questions
 
-**Why not just ask inline?** A single small clarification should be asked inline. The survey protocol is for decisions that shape later questions.
+**Why not just ask inline?** The survey protocol is for decisions that shape later questions.
 
 **What happens after the survey?** Hand off to `to-spec` for an approved engineering objective, or to `to-tickets` for an implementation breakdown.
 

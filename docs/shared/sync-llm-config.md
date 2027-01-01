@@ -24,9 +24,21 @@ This shared skill owns synchronization of the repository's root `rules/` and `pr
 
 `--check` writes nothing. It compares `~/.llm/AGENTS.md`'s managed block and `~/.llm/rules/` against a fresh sync. Stale configuration prints one line naming the sync command and exits 1; a match prints nothing and exits 0.
 
-`--max-age <duration>` reuses the last GitHub rule contents cached in `~/.cache/sync-llm-config/rules.json` within that age, so the hook does not touch the network. Offline or rate-limited GitHub exits 0 silently. Wire it to den with this line in `den.toml`, which the coordinator owns:
+`--max-age <duration>` reuses the last GitHub rule contents cached in `~/.cache/sync-llm-config/rules.json` within that age, so the hook does not touch the network. Offline or rate-limited GitHub exits 0 silently.
+
+To warn from den, add this line to `den.toml`; the coordinator owns that file:
 
 ```toml
 [hooks]
 on_enter = "nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --check --max-age 1hr"
+```
+
+Limits of the den hook: `on_enter` runs only for `den env shell` and plain `den env activate`, not for Nushell integrations that load env only from `den --json env activate`. Editing a den manifest also requires `den trust allow` again.
+
+For Nushell sessions without the den hook, put this in the Nushell config instead:
+
+```nu
+if $nu.is-interactive and ("~/.agents/skills/sync-llm-config/scripts/sync.nu" | path expand | path exists) {
+  do -i { ^nu ("~/.agents/skills/sync-llm-config/scripts/sync.nu" | path expand) --check --max-age 1day }
+}
 ```

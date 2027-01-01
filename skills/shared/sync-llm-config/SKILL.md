@@ -24,11 +24,24 @@ The managed block in `~/.llm/AGENTS.md` holds the contents of each `rules/*.md` 
 
 `--check` writes nothing. It compares the managed block in `~/.llm/AGENTS.md` and the files in `~/.llm/rules/` against what a sync would produce. If they differ, it prints one warning line naming the sync command and exits 1; otherwise it prints nothing and exits 0. Add `--max-age <duration>` to reuse GitHub rule contents cached in `~/.cache/sync-llm-config/rules.json` within that age, with no network call. A 5-second network timeout, or an offline or rate-limited GitHub, exits 0 silently. `--source` compares against a local tree with no network.
 
-Run it from a den `on_enter` hook so that entering a directory warns about a stale global configuration:
+To warn when entering a directory, wire `--check` to den's `on_enter` hook:
 
 ```toml
 [hooks]
 on_enter = "nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --check --max-age 1hr"
+```
+
+Limits of the den hook:
+
+- `on_enter` runs only for `den env shell` and plain `den env activate`. It does not run for Nushell integrations that load env only from `den --json env activate`.
+- Editing a den manifest requires `den trust allow` again before the change takes effect.
+
+For Nushell sessions that do not use the den hook, add this to the Nushell config instead:
+
+```nu
+if $nu.is-interactive and ("~/.agents/skills/sync-llm-config/scripts/sync.nu" | path expand | path exists) {
+  do -i { ^nu ("~/.agents/skills/sync-llm-config/scripts/sync.nu" | path expand) --check --max-age 1day }
+}
 ```
 
 `--max-age` and `--check` must be used together; `--max-age` alone is an error.

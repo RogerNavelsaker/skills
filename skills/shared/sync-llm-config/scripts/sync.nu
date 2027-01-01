@@ -47,13 +47,78 @@ def upsert-managed [existing: string, rule_files: list] {
     }
 }
 
+def cache-file [] {
+    '~/.cache/sync-llm-config/rules.json' | path expand
+}
+
+# Returns rule files, or null when GitHub is unreachable or rate-limited.
+def fetch-rules-quick [repo: string, branch: string] {
+    try {
+        let listing = (http get --max-time 5sec $'https://api.github.com/repos/($repo)/contents/rules?ref=($branch)')
+        $listing | where {|item| $item.type == 'file' and ($item.path ends-with '.md')} | each {|item|
+            {path: $item.path, content: (http get --raw --max-time 5sec $item.download_url)}
+        }
+    } catch {
+        null
+    }
+}
+
+# Returns cached rule files while younger than max_age, otherwise null.
+def read-cache [repo: string, branch: string, max_age: duration] {
+    let file = (cache-file)
+    if not ($file | path exists) { return null }
+    let cached = (try { open $file } catch { return null })
+    let fresh = ((date now | into int) - $cached.fetched_ns) < ($max_age | into int)
+    if $cached.repo == $repo and $cached.branch == $branch and $fresh { $cached.files } else { null }
+}
+
+def write-cache [repo: string, branch: string, files: list] {
+    let file = (cache-file)
+    mkdir ($file | path dirname)
+    {repo: $repo, branch: $branch, fetched_ns: (date now | into int), files: $files} | to json | save --force $file
+}
+
+# Exits 1 with one warning line when ~/.llm differs from a sync; otherwise prints nothing.
+def check-drift [repo: string, branch: string, source: string, max_age] {
+    let rules = if $source != '' {
+        load-files $repo $branch $source 'rules' | where {|item| $item.path ends-with '.md'}
+    } else {
+        let cached = if $max_age != null { read-cache $repo $branch $max_age } else { null }
+        if $cached != null { $cached } else {
+            let fetched = (fetch-rules-quick $repo $branch)
+            if $fetched == null { return }
+            write-cache $repo $branch $fetched
+            $fetched
+        }
+    }
+    let llm = ('~/.llm' | path expand)
+    let agents = [$llm 'AGENTS.md'] | path join
+    let old_agents = if ($agents | path exists) { open --raw $agents } else { '' }
+    let new_agents = upsert-managed $old_agents $rules
+    let rules_stale = ($rules | any {|item|
+        let dest = [$llm $item.path] | path join
+        (not ($dest | path exists)) or ((open --raw $dest) != $item.content)
+    })
+    if ($old_agents != $new_agents) or $rules_stale {
+        print -e 'sync-llm-config: ~/.llm is out of date; run nu ~/.agents/skills/sync-llm-config/scripts/sync.nu'
+        exit 1
+    }
+}
+
 def main [
     --repo: string = 'RogerNavelsaker/skills'
     --branch: string = 'main'
     --source: string = ''
     --dry-run
     --link-agents
+    --check                  # Write nothing; warn and exit 1 if ~/.llm differs from a sync
+    --max-age: duration      # With --check: reuse GitHub rules cached within this age
 ] {
+    if $max_age != null and not $check { error make {msg: '--max-age requires --check'} }
+    if $check {
+        check-drift $repo $branch $source $max_age
+        return
+    }
     let rules = (load-files $repo $branch $source 'rules' | where {|item| $item.path ends-with '.md'})
     let prompts = (load-files $repo $branch $source 'prompts' | where {|item| ($item.path | path basename) != 'README.md'})
     let home = ('~' | path expand)

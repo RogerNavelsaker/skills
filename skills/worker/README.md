@@ -1,9 +1,8 @@
 # Worker skills
 
-Profile skills for worker agents. Install with:
-
+Focused implementation and verification skills. Install only in implementation repositories that need them.
 ```sh
-bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -g -s '*' -y
+bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -p -s '*' -y
 ```
 
 - [editing-deterministically](editing-deterministically/SKILL.md)

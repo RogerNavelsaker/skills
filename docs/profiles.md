@@ -1,14 +1,13 @@
 # Skill profiles
 
-The repository distributes skills through four profiles. Install shared skills globally, coordinator and worker skills in their respective project repositories, and prompt skills globally or per project.
+The repository distributes skills through three profiles. Install shared skills globally, the coordinator profile in the home/main-agent repository, and worker skills only in implementation repositories that need them.
 
 - Shared (global): `bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/shared -g -s '*' -y`
-- Prompts (global or project): `bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/prompts -g -s '*' -y` or use `-p`
-- Coordinator (home/coordinator repo): `bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/coordinator -p -s '*' -y`
-- Worker (implementation repos): `bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -p -s '*' -y`
+- Coordinator (home/main-agent): `bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/coordinator -p -s '*' -y`
+- Worker (opt-in implementation repo): `bunx skills@latest add https://github.com/RogerNavelsaker/skills/tree/main/skills/worker -p -s '*' -y`
 
-Each profile directory has an index of its skills. Existing shared skill references live under `docs/shared/`; coordinator workflow skills have orientation pages under `docs/coordinator/`, and other coordinator and worker profile skills are documented in their skill files. Prompt skills are user-invoked and indexed in `skills/prompts/README.md`.
+The profile indexes list every included skill: [shared](../skills/shared/README.md), [coordinator](../skills/coordinator/README.md), and [worker](../skills/worker/README.md). Coordinator is the main-agent profile and contains all user-only skills, including `intermediate-status` and `suggestion`. The former prompts profile is retired; global prompt sources remain in root `prompts/`, and the Canopy catalog remains at `.canopy/prompts.jsonl`.
 
-`/wayfinder` is installed with the shared profile and is the only workflow-collection selector. It can name a coordinator workflow such as `/project-delivery`; if that skill is not installed, it returns the explicit command and required checkpoint or objective context for an install that includes the coordinator profile. `/reality-check` is shared and remains usable without the coordinator profile. A clear request for either workflow bypasses selection.
+`/wayfinder` is a coordinator skill and the workflow-collection selector. When coordinator is not installed, shared guidance should ask the user to invoke `/wayfinder` after installing the coordinator profile, or provide the explicit command and required context for a directly named workflow. `/reality-check` remains shared and usable without coordinator. A clear request for a workflow bypasses selection. `/execute-seeds`, `/project-delivery`, and `/review-and-harden` remain in coordinator with current invocation behavior.
 
-The shared profile contains 40 skills, including `sync-llm-config`, which synchronizes repository `rules/` and `prompts/` into a user's `~/.llm` configuration, and `link-project-skills`, which links a repository's `.agents/skills` into each agent directory. The prompts profile contains two cross-agent slash prompts.
+The shared profile contains the cross-agent skills, including `sync-llm-config`, which synchronizes repository `rules/` and `prompts/` into a user's `~/.llm` configuration. Keep its installed path and hook script unchanged. Target repos carry only repo-specific skills; do not install a default worker profile there.

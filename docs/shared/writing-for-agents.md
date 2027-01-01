@@ -19,4 +19,4 @@ No. Keep always-needed steps in view and disclose branch-specific reference mate
 
 ## Where it fits
 
-A shared writing reference for [retro](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/retro/SKILL.md) and all skill and steering-file edits. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.
+A shared writing reference for [retro](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/retro/SKILL.md) and all skill and steering-file edits. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.

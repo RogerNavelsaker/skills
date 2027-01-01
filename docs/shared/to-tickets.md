@@ -19,4 +19,4 @@ Use `seeds dep add <id> <blocker-id>` after all seed IDs exist. The existing per
 
 ## Where it fits
 
-A planning step after [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md); use [wayfinder](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/wayfinder/SKILL.md) when decisions are still foggy. Its approved graph is ready for [execute-seeds](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/execute-seeds/SKILL.md). The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.
+A planning step after [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md); use [wayfinder](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/wayfinder/SKILL.md) when decisions are still foggy. Its approved graph is ready for [execute-seeds](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/execute-seeds/SKILL.md). The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.

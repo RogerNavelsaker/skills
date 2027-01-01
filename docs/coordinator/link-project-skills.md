@@ -18,4 +18,4 @@ Invoke this user-only skill in a repository that keeps project skills under `.ag
 
 ## Where it fits
 
-This shared skill is part of the [shared profile](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/README.md). It pairs with [sync-llm-config](sync-llm-config.md), which handles global `~/.llm` configuration.
+This coordinator skill is part of the [coordinator (main-agent) profile](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/README.md). It pairs with [sync-llm-config](../shared/sync-llm-config.md), which handles global `~/.llm` configuration.

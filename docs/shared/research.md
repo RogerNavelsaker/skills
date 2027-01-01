@@ -19,4 +19,4 @@ Follow the repo’s existing research-note convention; if none exists, choose a 
 
 ## Where it fits
 
-A standalone source-gathering skill used by [wayfinder](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/wayfinder/SKILL.md), [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md), and design work. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.
+A standalone source-gathering skill used by [wayfinder](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/wayfinder/SKILL.md), [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md), and design work. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.

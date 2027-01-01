@@ -19,4 +19,4 @@ No. Create `GLOSSARY.md` after terms are settled, and ADRs only for real trade-o
 
 ## Where it fits
 
-A design partner to [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/grill-with-docs/SKILL.md) and [codebase-design](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/codebase-design/SKILL.md). The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.
+A design partner to [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/grill-with-docs/SKILL.md) and [codebase-design](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/codebase-design/SKILL.md). The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.

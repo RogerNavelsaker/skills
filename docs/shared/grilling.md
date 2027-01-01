@@ -4,7 +4,7 @@ Grilling interviews the user in rounds to reach shared understanding of a plan, 
 
 ## When to reach for it
 
-Grilling is model-invoked when a user wants to stress-test an idea or plan. It is called by [grill-me](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/grill-me/SKILL.md) and [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/grill-with-docs/SKILL.md).
+Grilling is model-invoked when a user wants to stress-test an idea or plan. It is called by [grill-me](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/grill-me/SKILL.md) and [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/grill-with-docs/SKILL.md).
 
 ## Common questions
 

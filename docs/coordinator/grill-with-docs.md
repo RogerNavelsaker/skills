@@ -19,4 +19,4 @@ Only when a real term or decision is settled; it does not create empty reference
 
 ## Where it fits
 
-An early planning step before [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md); use [grill-me](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/grill-me/SKILL.md) for non-code planning. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.
+An early planning step before [to-spec](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-spec/SKILL.md); use [grill-me](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/grill-me/SKILL.md) for non-code planning. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.

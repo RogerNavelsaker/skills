@@ -4,7 +4,7 @@
 
 ## When to reach for it
 
-Use it when a feature request is still vague about user, value, or scope. Once the direction is settled, hand off to [to-spec](to-spec.md). When the decisions are broad or unresolved, use [wayfinder](wayfinder.md) instead.
+Use it when a feature request is still vague about user, value, or scope. Once the direction is settled, hand off to [to-spec](to-spec.md). When the decisions are broad or unresolved, use [wayfinder](../coordinator/wayfinder.md) instead.
 
 ## Common questions
 

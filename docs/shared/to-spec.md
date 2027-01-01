@@ -26,4 +26,4 @@ No. The [Flywheel workflow recipes](https://github.com/RogerNavelsaker/skills/bl
 
 ## Where it fits
 
-A planning step after [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/grill-with-docs/SKILL.md) and before [to-tickets](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-tickets/SKILL.md). In multi-agent mode it commissions independent research and draft competition within a bounded review budget. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.
+A planning step after [grill-with-docs](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/grill-with-docs/SKILL.md) and before [to-tickets](https://github.com/RogerNavelsaker/skills/blob/main/skills/shared/to-tickets/SKILL.md). In multi-agent mode it commissions independent research and draft competition within a bounded review budget. The [repository README](https://github.com/RogerNavelsaker/skills/blob/main/README.md) indexes the full skill set.

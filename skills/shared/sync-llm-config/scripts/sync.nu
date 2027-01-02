@@ -89,13 +89,17 @@ def check-drift [repo: string, branch: string, source: string, max_age] {
     }
 }
 
-def target-state [path: string, expected: string] {
+def target-state [path: string, expected: string, legacy: string, allow_legacy: bool] {
     let listing = (try { ls --long --all ($path | path dirname) | where name == $path } catch { null })
     if $listing == null or ($listing | is-empty) { return 'missing' }
     let kind = $listing | get 0.type
     if $kind == 'symlink' {
         let target = (try { $listing | get 0.target } catch { '' })
-        if $target == $expected { 'owned' } else { 'collision' }
+        let target_path = if ($target | str starts-with '/') { $target } else { [($path | path dirname) $target] | path join }
+        let resolved = (try { $target_path | path expand --strict } catch { '' })
+        let canonical = (try { $expected | path expand --strict } catch { $expected | path expand --no-symlink })
+        let old = (try { $legacy | path expand --strict } catch { $legacy | path expand --no-symlink })
+        if $resolved == $canonical { 'owned' } else if $allow_legacy and $resolved == $old { 'legacy' } else { 'collision' }
     } else if $kind == 'file' and (open --raw $path) == $expected { 'owned' } else { 'collision' }
 }
 
@@ -146,7 +150,8 @@ def main [
     }
 
     let links = [([$home '.claude' 'CLAUDE.md'] | path join) ([$home '.codex' 'AGENTS.md'] | path join) ([$home '.gemini' 'GEMINI.md'] | path join) ([$home '.pi' 'agent' 'AGENTS.md'] | path join)]
-    let link_plan = if $link_agents { $links | each {|dest| {path: $dest, state: (target-state $dest $agents)} } } else { [] }
+    let legacy_agents = [$legacy 'AGENTS.md'] | path join
+    let link_plan = if $link_agents { $links | each {|dest| {path: $dest, state: (target-state $dest $agents $legacy_agents $repoint_agents)} } } else { [] }
     let collisions = ($link_plan | where state == 'collision')
     if ($collisions | is-not-empty) { error make {msg: $"agent target collision; leaving existing content unchanged: ($collisions.path | str join ', ')"} }
 
@@ -178,7 +183,11 @@ def main [
     for item in ($rules | append $prompts) { let dest = [$root $item.path] | path join; mkdir ($dest | path dirname); $item.content | save --force $dest }
     $new_agents | save --force $agents
     for item in $link_plan {
-        if $item.state == 'missing' { mkdir ($item.path | path dirname); ln -s $agents $item.path }
+        if $item.state == 'missing' or $item.state == 'legacy' {
+            mkdir ($item.path | path dirname)
+            if $item.state == 'legacy' { rm $item.path }
+            ln -s $agents $item.path
+        }
     }
     if $repoint_agents and $create_backup { mkdir ([$legacy 'backups'] | path join); touch $migration_marker }
 }

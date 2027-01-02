@@ -22,7 +22,7 @@ For non-Herdr coordination, use the explicitly requested tool or process. Use `w
 
 Use a remote machine only when the user identifies or approves the target. For Herdr remote work, read `herdr --skill` and apply its `--machine` selection consistently to discovery and every subsequent command. Treat machine IDs, pane IDs, and agent names as server-scoped; discover them on the target machine. Confirm remote state after actions, and inspect before retrying when a connection fails because a mutation may already have completed.
 
-For repository work outside Warren, use `worktrunk` (`wt`) only when separate branch/worktree isolation is needed. Use project `devenv` commands for toolchains and `burrow` (`bw`) when OS-level sandboxing is appropriate.
+For repository work outside Warren, use `worktrunk` (`wt`) only when separate branch/worktree isolation is needed. Use project `den env shell` for toolchains and `burrow` (`bw`) when OS-level sandboxing is appropriate.
 
 ## Shared memory
 

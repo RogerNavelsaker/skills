@@ -1,44 +1,26 @@
-## What it does
+# sync-llm-config
 
-`sync-llm-config` streams global rules and prompts from the skills repository into `~/.llm`, then maintains a marked block in `~/.llm/AGENTS.md` that holds the rule contents inline, because Codex does not expand `@` imports. It can read from GitHub or a local checkout, can link Claude, Codex, and Gemini agent files to the same guidance file, and can warn when `~/.llm` has drifted.
+`sync-llm-config` streams global rules and prompts from the skills repository into `~/.agents`, then maintains a marked block in `~/.agents/AGENTS.md` with rule contents inline because Codex does not expand `@` imports. It can read from GitHub or a local checkout, safely link Claude, Codex, Gemini, and Pi, and warn when canonical configuration has drifted. The installed skill name and script path remain `sync-llm-config/scripts/sync.nu`.
 
-## When to reach for it
+## Run and review
 
-Invoke this user-only skill when updating the global LLM configuration from this repository. Use `--dry-run` to review planned writes and `--source <local-path>` to sync an unpushed tree.
+Use `/sync-llm-config`, or run `nu ~/.agents/skills/sync-llm-config/scripts/sync.nu`. Add `--source <local-path>` for a checkout and `--dry-run` to review writes. The rule and prompt files appear under `~/.agents`; the managed rule block is sorted by path and text outside it stays intact. Rules/prompts are managed copies and can be replaced by later syncs. Skills, `personas/`, locks, backups, disabled skills, and archived entries are not pruned.
 
-## Common questions
+`--check` writes nothing. It compares the managed block and `~/.agents/rules/` to a fresh sync. Stale configuration prints one warning and exits 1; a match exits 0. `--max-age <duration>` reuses cached rules; offline/rate-limited GitHub exits silently. `--source` avoids network access.
 
-**Does it clone the repository?** No. It lists GitHub directory contents and fetches each file directly.
+## Legacy ~/.llm migration
 
-**What does `--link-agents` change?** It creates the three supported agent-file symlinks under `~/.claude`, `~/.codex`, and `~/.gemini`.
+A normal sync does not inspect or modify `~/.llm`. Review the legacy tree, including `AGENTS.md`, `rules/`, `prompts/`, and `personas/`, and retain it untouched for rollback. Populate canonical managed files with `nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --source <checkout> --dry-run`, review, then repeat without `--dry-run`.
 
-## It's working if
+For explicit preservation/copy, use `--repoint-agents --dry-run`, review, then repeat without dry-run. It copies a timestamped backup of the legacy tree, including nested and hidden files, once under `~/.llm/backups/`, copies legacy entries missing from `~/.agents`, and halts on different-content conflicts. A completion marker avoids duplicate backups on retry; existing backups remain untouched and are not copied recursively. Resolve conflicts manually and retry. No legacy file is removed or modified. Then separately review `--link-agents --dry-run` and run `--link-agents`; links cover `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, and `~/.pi/agent/AGENTS.md`. A preexisting customized target, directory, or foreign symlink causes a refusal; existing links to the canonical file remain.
 
-The rule and prompt files appear under `~/.llm`, and the managed block in `~/.llm/AGENTS.md` contains each synced rule file's contents in path order while surrounding content remains intact.
+Rollback by removing only links verified to point at `~/.agents/AGENTS.md`, and restore previous harness targets from preserved legacy content or a reviewed backup. Keep `~/.llm`, migration backups, disabled skills, and archived entries; this workflow does not clean them.
 
-## Where it fits
-
-This shared skill owns synchronization of the repository's root `rules/` and `prompts/` directories into a user's global configuration. See the [profile guide](https://github.com/RogerNavelsaker/skills/blob/main/docs/profiles.md).
-
-## Drift warning
-
-`--check` writes nothing. It compares `~/.llm/AGENTS.md`'s managed block and `~/.llm/rules/` against a fresh sync. Stale configuration prints one line naming the sync command and exits 1; a match prints nothing and exits 0.
-
-`--max-age <duration>` reuses the last GitHub rule contents cached in `~/.cache/sync-llm-config/rules.json` within that age, so the hook does not touch the network. Offline or rate-limited GitHub exits 0 silently.
-
-To warn from den, add this line to `den.toml`; the coordinator owns that file:
+For den, add the following hook to `den.toml` (the coordinator owns that file):
 
 ```toml
 [hooks]
 on_enter = "nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --check --max-age 1hr"
 ```
 
-Limits of the den hook: `on_enter` runs only for `den env shell` and plain `den env activate`, not for Nushell integrations that load env only from `den --json env activate`. Editing a den manifest also requires `den trust allow` again.
-
-For Nushell sessions without the den hook, put this in the Nushell config instead:
-
-```nu
-if $nu.is-interactive and ("~/.agents/skills/sync-llm-config/scripts/sync.nu" | path expand | path exists) {
-  do -i { ^nu ("~/.agents/skills/sync-llm-config/scripts/sync.nu" | path expand) --check --max-age 1day }
-}
-```
+`on_enter` runs for `den env shell` and plain `den env activate`, not Nushell integrations using only `den --json env activate`; manifest edits require `den trust allow`.

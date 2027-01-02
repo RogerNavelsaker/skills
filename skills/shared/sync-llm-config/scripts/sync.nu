@@ -30,9 +30,7 @@ def upsert-managed [existing: string, rule_files: list] {
     let sorted = ($rule_files | sort-by path)
     for item in $sorted {
         for marker in [$begin_marker $end_marker] {
-            if ($item.content | str contains $marker) {
-                error make {msg: $"($item.path) contains managed marker ($marker); refusing to write"}
-            }
+            if ($item.content | str contains $marker) { error make {msg: $"($item.path) contains managed marker ($marker); refusing to write"} }
         }
     }
     let body = ($sorted | each {|item| $item.content | str trim --right --char "\n"} | str join "\n\n")
@@ -47,23 +45,15 @@ def upsert-managed [existing: string, rule_files: list] {
     }
 }
 
-def cache-file [] {
-    '~/.cache/sync-llm-config/rules.json' | path expand
-}
+def cache-file [] { '~/.cache/sync-llm-config/rules.json' | path expand }
 
-# Returns rule files, or null when GitHub is unreachable or rate-limited.
 def fetch-rules-quick [repo: string, branch: string] {
     try {
         let listing = (http get --max-time 5sec $'https://api.github.com/repos/($repo)/contents/rules?ref=($branch)')
-        $listing | where {|item| $item.type == 'file' and ($item.path ends-with '.md')} | each {|item|
-            {path: $item.path, content: (http get --raw --max-time 5sec $item.download_url)}
-        }
-    } catch {
-        null
-    }
+        $listing | where {|item| $item.type == 'file' and ($item.path ends-with '.md')} | each {|item| {path: $item.path, content: (http get --raw --max-time 5sec $item.download_url)} }
+    } catch { null }
 }
 
-# Returns cached rule files while younger than max_age, otherwise null.
 def read-cache [repo: string, branch: string, max_age: duration] {
     let file = (cache-file)
     if not ($file | path exists) { return null }
@@ -78,11 +68,8 @@ def write-cache [repo: string, branch: string, files: list] {
     {repo: $repo, branch: $branch, fetched_ns: (date now | into int), files: $files} | to json | save --force $file
 }
 
-# Exits 1 with one warning line when ~/.llm differs from a sync; otherwise prints nothing.
 def check-drift [repo: string, branch: string, source: string, max_age] {
-    let rules = if $source != '' {
-        load-files $repo $branch $source 'rules' | where {|item| $item.path ends-with '.md'}
-    } else {
+    let rules = if $source != '' { load-files $repo $branch $source 'rules' | where {|item| $item.path ends-with '.md'} } else {
         let cached = if $max_age != null { read-cache $repo $branch $max_age } else { null }
         if $cached != null { $cached } else {
             let fetched = (fetch-rules-quick $repo $branch)
@@ -91,18 +78,31 @@ def check-drift [repo: string, branch: string, source: string, max_age] {
             $fetched
         }
     }
-    let llm = ('~/.llm' | path expand)
-    let agents = [$llm 'AGENTS.md'] | path join
+    let root = ('~/.agents' | path expand)
+    let agents = [$root 'AGENTS.md'] | path join
     let old_agents = if ($agents | path exists) { open --raw $agents } else { '' }
     let new_agents = upsert-managed $old_agents $rules
-    let rules_stale = ($rules | any {|item|
-        let dest = [$llm $item.path] | path join
-        (not ($dest | path exists)) or ((open --raw $dest) != $item.content)
-    })
+    let rules_stale = ($rules | any {|item| let dest = [$root $item.path] | path join; (not ($dest | path exists)) or ((open --raw $dest) != $item.content) })
     if ($old_agents != $new_agents) or $rules_stale {
-        print -e 'sync-llm-config: ~/.llm is out of date; run nu ~/.agents/skills/sync-llm-config/scripts/sync.nu'
+        print -e 'sync-llm-config: ~/.agents is out of date; run nu ~/.agents/skills/sync-llm-config/scripts/sync.nu'
         exit 1
     }
+}
+
+def target-state [path: string, expected: string] {
+    let listing = (try { ls --long --all ($path | path dirname) | where name == $path } catch { null })
+    if $listing == null or ($listing | is-empty) { return 'missing' }
+    let kind = $listing | get 0.type
+    if $kind == 'symlink' {
+        let target = (try { $listing | get 0.target } catch { '' })
+        if $target == $expected { 'owned' } else { 'collision' }
+    } else if $kind == 'file' and (open --raw $path) == $expected { 'owned' } else { 'collision' }
+}
+
+def tree-entries [directory: string] {
+    let entries = (try { ls --all --long $directory } catch { [] })
+    let nested = ($entries | where type == 'dir' | each {|item| tree-entries $item.name } | flatten)
+    ($entries | get name) | append $nested
 }
 
 def main [
@@ -111,47 +111,74 @@ def main [
     --source: string = ''
     --dry-run
     --link-agents
-    --check                  # Write nothing; warn and exit 1 if ~/.llm differs from a sync
-    --max-age: duration      # With --check: reuse GitHub rules cached within this age
+    --repoint-agents
+    --check
+    --max-age: duration
 ] {
     if $max_age != null and not $check { error make {msg: '--max-age requires --check'} }
-    if $check {
-        check-drift $repo $branch $source $max_age
-        return
-    }
+    let home = ('~' | path expand)
+    let root = [$home '.agents'] | path join
+    let agents = [$root 'AGENTS.md'] | path join
+    if $check { check-drift $repo $branch $source $max_age; return }
+
     let rules = (load-files $repo $branch $source 'rules' | where {|item| $item.path ends-with '.md'})
     let prompts = (load-files $repo $branch $source 'prompts' | where {|item| ($item.path | path basename) != 'README.md'})
-    let home = ('~' | path expand)
-    let llm = [$home '.llm'] | path join
-    let agents = [$llm 'AGENTS.md'] | path join
-    let targets = [([$llm 'rules'] | path join) ([$llm 'prompts'] | path join)]
-    let old_agents = if ($agents | path exists) { open --raw $agents } else { '' }
+    let legacy = [$home '.llm'] | path join
+    let legacy_entries = if ($legacy | path exists) { tree-entries $legacy | where {|p| not ($p starts-with ([$legacy 'backups'] | path join))} } else { [] }
+    let migrate_entries = if $repoint_agents and ($legacy | path exists) { $legacy_entries } else { [] }
+    let migration_marker = [$legacy 'backups' '.sync-llm-config-migration-complete'] | path join
+    let create_backup = $repoint_agents and not ($migration_marker | path exists)
+    if $repoint_agents and not ($legacy | path exists) { error make {msg: '--repoint-agents requires an existing ~/.llm to preserve'} }
+    let old_agents = if ($agents | path exists) { open --raw $agents } else if $repoint_agents and ([$legacy 'AGENTS.md'] | path join | path exists) { open --raw ([$legacy 'AGENTS.md'] | path join) } else { '' }
     let new_agents = upsert-managed $old_agents $rules
-    let backup_root = [$llm 'backups' (date now | format date '%Y%m%d-%H%M%S')] | path join
-    let existing = ([$agents] | append (glob ([$llm 'rules' '*'] | path join)) | append (glob ([$llm 'prompts' '*'] | path join)) | where {|path| ($path | path exists) and ((ls $path | length) > 0)})
-    let backup_marker = [$llm 'backups' '.sync-llm-config-backed-up'] | path join
-    if ($existing | is-not-empty) and not ($backup_marker | path exists) {
-        print $'Would back up existing configuration to ($backup_root)'
-        if not $dry_run {
-            mkdir $backup_root
-            for path in $existing { cp -r $path $backup_root }
-            mkdir ([$llm 'backups'] | path join)
-            touch $backup_marker
+    if $repoint_agents and ($root | path exists) {
+        for path in $migrate_entries {
+            let rel = ($path | str replace $'($legacy)/' '')
+            let dest = [$root $rel] | path join
+            if ($dest | path exists) {
+                let source_type = ($path | path type)
+                let dest_type = ($dest | path type)
+                if $source_type == 'dir' and $dest_type == 'dir' { continue }
+                if $rel == 'AGENTS.md' and $source_type == 'file' and $dest_type == 'file' and ((open --raw $dest | str contains $begin_marker)) and ((open --raw $dest | str contains (open --raw $path | str trim))) { continue }
+                if $source_type != 'file' or $dest_type != 'file' or ((open --raw $dest) != (open --raw $path)) { error make {msg: $"migration conflict at ($dest); resolve manually before retry"} }
+            }
         }
     }
-    for directory in $targets { if not $dry_run { mkdir $directory } }
-    for item in ($rules | append $prompts) {
-        let destination = [$llm $item.path] | path join
-        print $'Sync ($item.path) -> ($destination)'
-        if not $dry_run { mkdir ($destination | path dirname); $item.content | save --force $destination }
-    }
-    print $'Update ($agents) managed rule includes'
-    if not $dry_run { mkdir $llm; $new_agents | save --force $agents }
-    if $link_agents {
-        for entry in [[ '.claude' 'CLAUDE.md'] [ '.codex' 'AGENTS.md'] [ '.gemini' 'GEMINI.md']] {
-            let destination = [$home $entry.0 $entry.1] | path join
-            print $'Link ($destination) -> ($agents)'
-            if not $dry_run { mkdir ($destination | path dirname); if ($destination | path exists) { rm $destination }; ln -s $agents $destination }
+
+    let links = [([$home '.claude' 'CLAUDE.md'] | path join) ([$home '.codex' 'AGENTS.md'] | path join) ([$home '.gemini' 'GEMINI.md'] | path join) ([$home '.pi' 'agent' 'AGENTS.md'] | path join)]
+    let link_plan = if $link_agents { $links | each {|dest| {path: $dest, state: (target-state $dest $agents)} } } else { [] }
+    let collisions = ($link_plan | where state == 'collision')
+    if ($collisions | is-not-empty) { error make {msg: $"agent target collision; leaving existing content unchanged: ($collisions.path | str join ', ')"} }
+
+    print $'Sync rules and prompts -> ($root)'
+    if $repoint_agents { print $'Preserve legacy files and repoint compatible targets from ($legacy) -> ($root)' }
+    for item in ($rules | append $prompts) { print $'Sync ($item.path) -> ([$root $item.path] | path join)' }
+    print $'Update ($agents) managed rule block'
+    for item in $link_plan { print $'Link ($item.path) -> ($agents) [($item.state)]' }
+    if $dry_run { return }
+
+    if $repoint_agents {
+        if $create_backup {
+            let backup = [$legacy 'backups' $'migration-($"(date now | format date '%Y%m%d-%H%M%S')")'] | path join
+            mkdir $backup
+            for path in $migrate_entries {
+                let rel = ($path | str replace $'($legacy)/' '')
+                let backup_dest = [$backup $rel] | path join
+                mkdir ($backup_dest | path dirname)
+                if ($path | path type) == 'dir' { mkdir $backup_dest } else { cp --no-dereference $path $backup_dest }
+            }
+        }
+        for path in $migrate_entries {
+            let rel = ($path | str replace $'($legacy)/' '')
+            let dest = [$root $rel] | path join
+            if ($path | path type) == 'dir' { mkdir $dest } else if not ($dest | path exists) { mkdir ($dest | path dirname); cp --no-dereference $path $dest }
         }
     }
+    mkdir $root
+    for item in ($rules | append $prompts) { let dest = [$root $item.path] | path join; mkdir ($dest | path dirname); $item.content | save --force $dest }
+    $new_agents | save --force $agents
+    for item in $link_plan {
+        if $item.state == 'missing' { mkdir ($item.path | path dirname); ln -s $agents $item.path }
+    }
+    if $repoint_agents and $create_backup { mkdir ([$legacy 'backups'] | path join); touch $migration_marker }
 }

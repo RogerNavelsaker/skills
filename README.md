@@ -7,7 +7,7 @@ A library of role-based skills for the Agent Flywheel toolchain. The skills use 
 - `skills/shared/`: workflows useful across agent roles
 - `skills/coordinator/`: planning and delegation workflows
 - `skills/worker/`: focused implementation and verification workflows
-- `rules/`: global agent guidance synced to `~/.llm/rules/`
+- `rules/`: global agent guidance synced to `~/.agents/rules/`
 - `prompts/`: global prompt source directory; the Canopy catalog lives in `.canopy/prompts.jsonl`
 
 ## Install profiles
@@ -71,13 +71,13 @@ Flywheel is the umbrella for this workflow collection: some workflows prepare, r
 
 ## Global configuration
 
-The shared [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) synchronizes root `rules/` and `prompts/` into `~/.llm`. Run `/sync-llm-config` or invoke its script directly:
+The shared [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) synchronizes root `rules/` and `prompts/` into `~/.agents`. Run `/sync-llm-config` or invoke its script directly:
 
 ```sh
 nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --link-agents
 ```
 
-`--check` warns when `~/.llm` has drifted and writes nothing; see the [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) for the `on_enter` hook line. Link a repository's project skills for Claude Code with `nu /workspace/home/main/.agents/skills/link-project-skills/scripts/link.nu --init /workspace/<owner>/<repo>/<branch>`.
+`--check` warns when `~/.agents` has drifted and writes nothing; see the [sync-llm-config skill](skills/shared/sync-llm-config/SKILL.md) for the `on_enter` hook line. Link a repository's project skills for Claude Code with `nu /workspace/home/main/.agents/skills/link-project-skills/scripts/link.nu --init /workspace/<owner>/<repo>/<branch>`.
 
 See [agent guidance](AGENTS.md) and [docs/agents](docs/agents/) for repository conventions and CLI references.
 

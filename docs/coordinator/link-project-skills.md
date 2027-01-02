@@ -20,4 +20,4 @@ Invoke this user-only skill from the coordinator profile, passing an explicit re
 
 ## Where it fits
 
-This coordinator skill is part of the [coordinator (main-agent) profile](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/README.md). It pairs with [sync-llm-config](../shared/sync-llm-config.md), which handles global `~/.llm` configuration.
+This coordinator skill is part of the [coordinator (main-agent) profile](https://github.com/RogerNavelsaker/skills/blob/main/skills/coordinator/README.md). It pairs with [sync-llm-config](../shared/sync-llm-config.md), which handles global `~/.agents` configuration.

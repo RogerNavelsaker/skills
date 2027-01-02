@@ -1,47 +1,42 @@
 ---
 name: sync-llm-config
-description: "Stream global rules and prompts from RogerNavelsaker/skills into ~/.llm and update the managed block in ~/.llm/AGENTS.md."
+description: "Stream global rules and prompts from RogerNavelsaker/skills into ~/.agents and update its managed rule block."
 disable-model-invocation: true
 ---
 
-# Sync global LLM configuration
+Run `scripts/sync.nu` to sync repository rules and prompts into `~/.agents`. The script streams files directly; it does not clone the repository.
 
-Run `scripts/sync.nu` to sync repository rules and prompts into `~/.llm`. The script streams files directly; it does not clone the repository.
+## Commands
 
-```nu
-nu scripts/sync.nu
-nu scripts/sync.nu --repo RogerNavelsaker/skills --branch main
-nu scripts/sync.nu --source /path/to/skills
-nu scripts/sync.nu --dry-run
-nu scripts/sync.nu --link-agents
-```
+Use `--source <local-path>` to sync from a local repository tree. `--dry-run` prints planned changes without writing files. `--link-agents` creates safe links for Claude, Codex, Gemini, and Pi (`~/.pi/agent/AGENTS.md`) to `~/.agents/AGENTS.md`; existing customized files, directories, or links to another target cause a preflight error and remain untouched. Existing links already pointing to the canonical file are preserved.
 
-Use `--source` to sync from a local repository tree. `--dry-run` prints planned changes without writing files. `--link-agents` also links Claude, Codex, and Gemini agent files to `~/.llm/AGENTS.md`.
+The managed block in `~/.agents/AGENTS.md` holds the contents of each `rules/*.md` file inline, sorted by path, because Codex does not expand `@` imports. Text outside the markers remains intact. The script refuses to write if a rule file contains either marker. Synced rules and prompts are managed copies and may be replaced by a later sync. Skills, `personas/`, lock files, backups, disabled skills, and archived entries already in `~/.agents` are preserved; the sync does not install or prune them.
 
-The managed block in `~/.llm/AGENTS.md` holds the contents of each `rules/*.md` file inline, sorted by path, because Codex does not expand `@` imports. Existing blocks, including ones with `@` imports or literal `\n`, are replaced; text outside the markers is kept. The script refuses to write if a rule file contains either marker.
+## Moving from ~/.llm
 
-## Drift check
+Normal sync never reads, changes, or removes `~/.llm`. First review the legacy tree yourself, including `AGENTS.md`, `rules/`, `prompts/`, and any `personas/`. Preserve it as the rollback copy. Run `nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --source <checkout> --dry-run` and review output, then run without `--dry-run` to populate managed rules/prompts. This is safe even if `~/.agents` already exists.
 
-`--check` writes nothing. It compares the managed block in `~/.llm/AGENTS.md` and the files in `~/.llm/rules/` against what a sync would produce. If they differ, it prints one warning line naming the sync command and exits 1; otherwise it prints nothing and exits 0. Add `--max-age <duration>` to reuse GitHub rule contents cached in `~/.cache/sync-llm-config/rules.json` within that age, with no network call. A 5-second network timeout, or an offline or rate-limited GitHub, exits 0 silently. `--source` compares against a local tree with no network.
+To explicitly preserve and copy legacy content before repointing compatible harness targets, run `nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --source <checkout> --repoint-agents --dry-run`, inspect every planned path, then repeat without `--dry-run`. The gate backs up the legacy tree, including nested and hidden files, once under `~/.llm/backups/migration-<timestamp>/`, copies entries missing from `~/.agents`, and stops on different-content conflicts. A completion marker prevents duplicate backups on retry; preexisting backup trees remain in `~/.llm` and are not copied recursively. Resolve conflicts manually and rerun. It never deletes or edits legacy files. After that, run `--link-agents --dry-run`, review collision output, and then run `--link-agents`; the links point directly to the canonical `~/.agents/AGENTS.md`. Keep the original `~/.llm` tree and migration backups until the new setup has been used and verified. Do not remove them as part of this migration.
 
-To warn when entering a directory, wire `--check` to den's `on_enter` hook:
+Rollback: remove only harness links you verified point to `~/.agents/AGENTS.md`, then restore the prior harness targets from the preserved `~/.llm` tree or your separately reviewed backup. The migration does not delete old backups, disabled skills, or archived entries. Resolve any target collision by moving or merging it manually after making your own backup; the script never overwrites a customized target.
+
+## Drift warning
+
+`--check` writes nothing. It compares `~/.agents/AGENTS.md`'s managed block and the files in `~/.agents/rules/` against a fresh sync. Stale configuration prints one warning line naming the sync command and exits 1; a match prints nothing and exits 0. `--max-age <duration>` reuses GitHub rule contents cached in `~/.cache/sync-llm-config/rules.json`; offline or rate-limited GitHub exits 0 silently. `--source` compares against a local tree with no network.
+
+To warn from den, add this line to `den.toml`; the coordinator owns that file:
 
 ```toml
 [hooks]
 on_enter = "nu ~/.agents/skills/sync-llm-config/scripts/sync.nu --check --max-age 1hr"
 ```
 
-Limits of the den hook:
+`on_enter` runs for `den env shell` and plain `den env activate`, not for Nushell integrations that load environment only through `den --json env activate`. Editing a den manifest requires `den trust allow` again.
 
-- `on_enter` runs only for `den env shell` and plain `den env activate`. It does not run for Nushell integrations that load env only from `den --json env activate`.
-- Editing a den manifest requires `den trust allow` again before the change takes effect.
-
-For Nushell sessions that do not use the den hook, add this to the Nushell config instead:
+For Nushell sessions without the den hook, put this in the Nushell config instead:
 
 ```nu
 if $nu.is-interactive and ("~/.agents/skills/sync-llm-config/scripts/sync.nu" | path expand | path exists) {
   do -i { ^nu ("~/.agents/skills/sync-llm-config/scripts/sync.nu" | path expand) --check --max-age 1day }
 }
 ```
-
-`--max-age` and `--check` must be used together; `--max-age` alone is an error.

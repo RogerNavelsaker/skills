@@ -10,4 +10,4 @@ The profile indexes list every included skill: [shared](../skills/shared/README.
 
 `/wayfinder` is a coordinator skill and the workflow-collection selector. When coordinator is not installed, shared guidance should ask the user to invoke `/wayfinder` after installing the coordinator profile, or provide the explicit command and required context for a directly named workflow. `/reality-check` remains shared and usable without coordinator. A clear request for a workflow bypasses selection. `/execute-seeds`, `/project-delivery`, and `/review-and-harden` remain in coordinator with current invocation behavior.
 
-The shared profile contains the cross-agent skills, including `sync-llm-config`, which synchronizes repository `rules/` and `prompts/` into a user's `~/.llm` configuration. Keep its installed path and hook script unchanged. Target repos carry only repo-specific skills.
+The shared profile contains the cross-agent skills, including `sync-llm-config`, which synchronizes repository `rules/` and `prompts/` into a user's canonical `~/.agents` configuration. Keep its installed path and hook script unchanged. Target repos carry only repo-specific skills.

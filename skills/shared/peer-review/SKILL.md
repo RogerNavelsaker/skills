@@ -61,7 +61,7 @@ After correctness and security pass, scan the diff for these classes of issue an
 ## Folded skill: security-review
 
 
-[peer-review](/home/rona/.llm/skills/peer-review/SKILL.md) addresses correctness, tests, and maintainability — raises security only as a finding. This skill is a dedicated pass. Run it before shipping auth changes, data-handling code, or public-facing APIs.
+[peer-review](~/.agents/skills/peer-review/SKILL.md) addresses correctness, tests, and maintainability — raises security only as a finding. This skill is a dedicated pass. Run it before shipping auth changes, data-handling code, or public-facing APIs.
 
 ## Checklist
 
@@ -90,7 +90,7 @@ After correctness and security pass, scan the diff for these classes of issue an
 - [ ] Rate limiting on auth endpoints and public APIs
 
 ### Dependencies
-- [ ] Run [dependency-hygiene](/home/rona/.llm/skills/dependency-hygiene/SKILL.md) — check for known CVEs
+- [ ] Run [dependency-hygiene](~/.agents/skills/dependency-hygiene/SKILL.md) — check for known CVEs
 - [ ] No unused dependencies that expand attack surface
 - [ ] Dependency versions pinned (no floating `*` or `latest`)
 
@@ -106,7 +106,7 @@ After correctness and security pass, scan the diff for these classes of issue an
 2. **Scan for secrets** — `gitleaks detect --source . --no-git` if available, or search for `password`, `secret`, `api_key`, `token`, `private_key` patterns.
 3. **Review auth flow** — trace the path: login → token issuance → authorization check → data access. Verify each gate.
 4. **Check injection surfaces** — find all external input entry points (API params, file uploads, env vars, message queues). Trace to where they're consumed.
-5. **Run dependency audit** — delegate to [dependency-hygiene](/home/rona/.llm/skills/dependency-hygiene/SKILL.md).
+5. **Run dependency audit** — delegate to [dependency-hygiene](~/.agents/skills/dependency-hygiene/SKILL.md).
 6. **Review config files** — check `.env.example`, `config/`, deployment manifests for exposed secrets or debug flags.
 
 ## Reporting

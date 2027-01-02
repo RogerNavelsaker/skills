@@ -96,10 +96,10 @@ not ("/some/path" | path exists)
 
 | Mode | Description |
 |------|-------------|
-| `auto` | Auto-detect devenv/direnv and project environment configuration |
+| `auto` | Auto-detect den/direnv and project environment configuration |
 | `current` / `none` | Inherit current environment |
 | `clean` | Minimal: HOME, USER, PATH, TERM only |
-| `devenv` | Enter the project's devenv environment |
+| `den` | Enter the project's den environment |
 | `direnv` | Use direnv exec for cwd |
 
 ## Duration Types

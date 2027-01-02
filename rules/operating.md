@@ -5,7 +5,7 @@ For clear, explicitly authorized local work, inspect, implement, and verify with
 ## Repository operating rules
 
 - Before editing, read nearest repository instructions and inspect git status, including staged changes and worktrees. Preserve user changes; never reset, clean, overwrite, or stash them without permission.
-- Prefer the repository's existing Nix/devenv/package-manager workflow. Make no global installs or host-wide configuration changes unless requested.
+- Prefer the repository's existing den/Nix/package-manager workflow. Make no global installs or host-wide configuration changes unless requested.
 - Make the smallest complete change, verify it with repository checks, and distinguish observed facts from hypotheses.
 - Protect credentials and private user data. Do not print secrets or scan/move unrelated data without approval.
 - Do not run model-backed requests, load/unload models, restart services, or change remote-host configuration without explicit approval.
@@ -19,7 +19,7 @@ At a Git root, use existing `.seeds/`, `.mulch/`, `.espalier/`, `.canopy/`, `.sc
 
 For repositories under `/workspace`, keep repository agent instructions in root `AGENTS.md`; do not add `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, `AGENTS.override.md`, or symlink aliases. Keep repo-specific skills in `.agents/skills`; the only compatibility link is `.claude/skills -> ../.agents/skills`.
 
-Use `/workspace/<owner>/<repo>/<branch>/` for branch checkouts, with the default checkout under `<repo>/<default-branch>` and task/worktree checkouts as siblings. Run Git, devenv, Pi, and project commands from the branch checkout. Read `/workspace/BRANCHING.md` as the branch-policy authority. For `@nixpkgs/*`, `main` is canonical; packaging lanes such as `sync:source`, `sync:github-source`, `sync:github-release`, and `sync:npm-source` belong in scripts, manifests, and workflows rather than branch names.
+Use `/workspace/<owner>/<repo>/<branch>/` for branch checkouts, with the default checkout under `<repo>/<default-branch>` and task/worktree checkouts as siblings. Run Git, den, Pi, and project commands from the branch checkout. Read `/workspace/BRANCHING.md` as the branch-policy authority. For `@nixpkgs/*`, `main` is canonical; packaging lanes such as `sync:source`, `sync:github-source`, `sync:github-release`, and `sync:npm-source` belong in scripts, manifests, and workflows rather than branch names.
 
 Preserve checkout and ref state: prune worktrees or delete refs only with explicit authorization. Put scratch data on disk-backed repo storage or `$HOME/.cache`, not `/tmp`.
 

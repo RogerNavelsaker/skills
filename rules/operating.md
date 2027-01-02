@@ -11,6 +11,10 @@ For clear, explicitly authorized local work, inspect, implement, and verify with
 - Do not run model-backed requests, load/unload models, restart services, or change remote-host configuration without explicit approval.
 - Pi uses ~/.pi/agent by default; a project profile applies only when PI_CODING_AGENT_DIR selects it, and then it is authoritative.
 
+## Suite tools
+
+At a Git root, use existing `.seeds/`, `.mulch/`, `.espalier/`, `.canopy/`, `.scion/`, `.truffle/`, and `.mycelium/` as repo-state hints; `humus` is a global cross-repo store whose use depends on the task and needs no repo `.humus/`. Before first relevant use in a session, run a tool's `prime` only when its installed top-level `--help` advertises it; scope `mulch prime --files <path>` where useful. Use `capabilities` on demand for command or schema discovery, and use other tools only when relevant; run `init` only for explicit setup. Use long-form suite binary names in instructions and examples, including `seeds triage` and `seeds priority` for triage and priority.
+
 ## `/workspace` checkout conventions
 
 For repositories under `/workspace`, keep repository agent instructions in root `AGENTS.md`; do not add `CLAUDE.md`, `CLAUDE.local.md`, `GEMINI.md`, `AGENTS.override.md`, or symlink aliases. Keep repo-specific skills in `.agents/skills`; the only compatibility link is `.claude/skills -> ../.agents/skills`.

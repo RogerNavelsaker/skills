@@ -6,7 +6,7 @@ description: "Use only when the user explicitly chooses phased project delivery 
 # Project Delivery
 
 Coordinate an approved engineering objective through discovery, planning, Seeds, execution, and hardening. Accept the objective, repository list, existing artifacts, worker preferences, budget, approvals, placement, and pause preference. Use the existing phase skills as the operating procedures; this skill preserves cross-phase state.
-See the [Flywheel workflow recipes](../../../docs/shared/flywheel-workflows.md) for independent workflows before, during, and after delivery.
+See the [Flywheel workflow recipes](https://github.com/RogerNavelsaker/skills/blob/main/docs/shared/flywheel-workflows.md) for independent workflows before, during, and after delivery.
 
 ## Record and route
 

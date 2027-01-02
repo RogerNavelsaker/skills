@@ -73,7 +73,7 @@ Copy and check off as you go:
    ```
 2. **Apply minimal fix** — smallest change that stops the bleeding. No refactoring. No unrelated changes.
 3. **Verify narrowly** — run tests for the affected area only. Skip broad suites if time-critical; document what was skipped.
-4. **Get emergency approval** — peer review via [multi-agent](../multi-agent/SKILL.md) or direct user approval. One reviewer is enough for hotfixes.
+4. **Get emergency approval** — request review using the installed [peer-review](../peer-review/SKILL.md) skill or ask the user directly. If peer review is unavailable, show the diff and verification evidence to the user and request approval. One reviewer is enough for hotfixes; review does not authorize deployment or release.
 5. **Commit with conventional prefix:**
    ```text
    fix!: <brief description of production impact>
@@ -92,12 +92,12 @@ After containment:
 Copy and check off as you go:
 
 - [ ] Step 1: Run investigating-rigor on root cause
-- [ ] Step 2: Run retrospective
+- [ ] Step 2: Record retrospective findings
 - [ ] Step 3: Update monitoring and alerting
 - [ ] Step 4: Save gotchas
 
 1. Run [investigating-rigor](../investigating-rigor/SKILL.md) on the root cause (if hotfix was a workaround).
-2. Run [retrospective](../retrospective/SKILL.md) — capture what went well, what failed, what surprised.
+2. If the coordinator profile provides `/retro` and the user asks for or agrees to a retrospective, use it to capture what went well, what failed, and what surprised. Otherwise record those findings in the incident record.
 3. Update monitoring/alerting if the incident wasn't caught early enough.
 4. Preserve any durable incident lesson through `memory-routing`; keep immediate incident details in the runbook or ticket.
 

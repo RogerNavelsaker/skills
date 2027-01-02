@@ -98,7 +98,7 @@ def target-state [path: string, expected: string, legacy: string, allow_legacy: 
         let target_path = if ($target | str starts-with '/') { $target } else { [($path | path dirname) $target] | path join }
         let resolved = (try { $target_path | path expand --strict } catch { '' })
         let canonical = (try { $expected | path expand --strict } catch { $expected | path expand --no-symlink })
-        let old = (try { $legacy | path expand --strict } catch { $legacy | path expand --no-symlink })
+        let old = if $allow_legacy { try { $legacy | path expand --strict } catch { $legacy | path expand --no-symlink } } else { '' }
         if $resolved == $canonical { 'owned' } else if $allow_legacy and $resolved == $old { 'legacy' } else { 'collision' }
     } else if $kind == 'file' and (open --raw $path) == $expected { 'owned' } else { 'collision' }
 }
@@ -107,6 +107,22 @@ def tree-entries [directory: string] {
     let entries = (try { ls --all --long $directory } catch { [] })
     let nested = ($entries | where type == 'dir' | each {|item| tree-entries $item.name } | flatten)
     ($entries | get name) | append $nested
+}
+
+def migration-entries [legacy: string] {
+    let roots = [([$legacy 'AGENTS.md'] | path join) ([$legacy 'rules'] | path join) ([$legacy 'prompts'] | path join) ([$legacy 'personas'] | path join)]
+    $roots | where {|path| $path | path exists} | each {|path|
+        if ($path | path type) == 'dir' { [$path] | append (tree-entries $path) } else { [$path] }
+    } | flatten
+}
+
+def preserved-managed-conflict [relative: string] {
+    ($relative starts-with 'rules/') or ($relative starts-with 'prompts/')
+}
+
+def entry-exists [path: string] {
+    let entries = (try { ls --all --long ($path | path dirname) | where name == $path } catch { [] })
+    ($entries | is-not-empty)
 }
 
 def main [
@@ -128,7 +144,7 @@ def main [
     let rules = (load-files $repo $branch $source 'rules' | where {|item| $item.path ends-with '.md'})
     let prompts = (load-files $repo $branch $source 'prompts' | where {|item| ($item.path | path basename) != 'README.md'})
     let legacy = [$home '.llm'] | path join
-    let legacy_entries = if ($legacy | path exists) { tree-entries $legacy | where {|p| not ($p starts-with ([$legacy 'backups'] | path join))} } else { [] }
+    let legacy_entries = if $repoint_agents and ($legacy | path exists) { migration-entries $legacy } else { [] }
     let migrate_entries = if $repoint_agents and ($legacy | path exists) { $legacy_entries } else { [] }
     let migration_marker = [$legacy 'backups' '.sync-llm-config-migration-complete'] | path join
     let create_backup = $repoint_agents and not ($migration_marker | path exists)
@@ -139,10 +155,11 @@ def main [
         for path in $migrate_entries {
             let rel = ($path | str replace $'($legacy)/' '')
             let dest = [$root $rel] | path join
-            if ($dest | path exists) {
+            if (entry-exists $dest) {
                 let source_type = ($path | path type)
                 let dest_type = ($dest | path type)
                 if $source_type == 'dir' and $dest_type == 'dir' { continue }
+                if (preserved-managed-conflict $rel) { continue }
                 if $rel == 'AGENTS.md' and $source_type == 'file' and $dest_type == 'file' and ((open --raw $dest | str contains $begin_marker)) and ((open --raw $dest | str contains (open --raw $path | str trim))) { continue }
                 if $source_type != 'file' or $dest_type != 'file' or ((open --raw $dest) != (open --raw $path)) { error make {msg: $"migration conflict at ($dest); resolve manually before retry"} }
             }
@@ -157,6 +174,7 @@ def main [
 
     print $'Sync rules and prompts -> ($root)'
     if $repoint_agents { print $'Preserve legacy files and repoint compatible targets from ($legacy) -> ($root)' }
+    for path in $migrate_entries { print $'Migrate allowed legacy entry ($path) -> ([$root ($path | str replace $'($legacy)/' '')] | path join)' }
     for item in ($rules | append $prompts) { print $'Sync ($item.path) -> ([$root $item.path] | path join)' }
     print $'Update ($agents) managed rule block'
     for item in $link_plan { print $'Link ($item.path) -> ($agents) [($item.state)]' }
@@ -176,7 +194,9 @@ def main [
         for path in $migrate_entries {
             let rel = ($path | str replace $'($legacy)/' '')
             let dest = [$root $rel] | path join
-            if ($path | path type) == 'dir' { mkdir $dest } else if not ($dest | path exists) { mkdir ($dest | path dirname); cp --no-dereference $path $dest }
+            if not (entry-exists $dest) {
+                if ($path | path type) == 'dir' { mkdir $dest } else { mkdir ($dest | path dirname); cp --no-dereference $path $dest }
+            }
         }
     }
     mkdir $root
